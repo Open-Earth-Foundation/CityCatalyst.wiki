@@ -15,3 +15,9 @@
 # Data Fetching and APIs
 
 # Testing and Quality Assurance
+
+# Performance Optimization
+
+# Depolyment and Production
+
+# Documentation and Resources
