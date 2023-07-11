@@ -97,24 +97,39 @@ Our UI stack incorporates code optimization tools such as webpack. They enable e
 **7. Browser Development Tools:**
 The UI stack takes advantage of browser development tools such as Chrome Developer Tools or FireFox Developer Tools. These tools provide powerfull debugging capabilities, performance profiling, and inspection tools, aiding developers in diagnosing and resolving issues during development.
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 # Technologies
+### Programming Languages
+The UI stack incorporates programming languages that are well-suited for the project's goals and requirements. These languages, such as JavaScript, HTML, and CSS, provide the necessary flexibility, interactivity, and styling capabilities required for building modern web interfaces.
+
+### Front-end Frameworks and Libraries
+The UI stack utilizes front-end frameworks, such as React abd Next.js, which are renowned for their robustness, extensibility, and community support. These frameworks offer a wide range of features, including component-based architecture, virtual DOM rendering, and efficient data binding, enabling the development of complex and responsive user interfaces. Next.js is an open-source web development framework that enhence our UI experience with server-side rendering and static static website generation.
+
+### Styling Libraries
+The UI stack incorporates CSS.
+
+### UI Component Libraries
+The UI stack incorporates Tailwind CSS which is an open-source CSS framework.
+
+### State Management
+The Stack includes state management solutions like Redux toolkit and React hooks.
+
+### Data Fetching
+The UI stack incorporates data fetching mechanisms like Axios to communicate with backend systems and retrieve data for the user interface. These mechanisms ensure efficient and reliable data exchange, supporting real-time updates and interactive user experiences.
+
+### Internationalization i18n
+The UI stack includes internationalized routing which is a built in feature that comes with Next.js
+
+### Charts and Visualization Libraries
+
+### Mapping Libraries
+
+### Icons, Fonts and Loaders
+
+### Form Libraries
+
+### Authentication Providers
+
+
 
 # Development Environment and Tools
 
