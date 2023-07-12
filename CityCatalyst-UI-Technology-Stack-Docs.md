@@ -134,8 +134,31 @@ To manage for data elegantly our stack includes the React Hook Form library. Thi
 ### Authentication Providers
 The UI stack includes a much more elegant way of authenticating user from different providers, this is thanks to a provider called NextAuth soon to be Auth.js. Its fast, secure and easy to use.
 
+### Component Management Library
+The UI stack includes a component library managed through storybook and published on chromatic which is a hosted platform that facilitates developer and design collaboration, as well as UI documentation.
+
+### UI Tests
+Our stack includes UI tests (unit tests, end-to-end tests and integration tests). They aid developers during the development process and ensure the components render and behave as expected. Our library of choice is Jest
+
 
 # Development Environment and Tools
+**1. Integrated Development Environment (IDE) or Code Editor:**
+Our UI stack supports popular IDEs or code editors such as Visual Studio Code, IntelliJ IDEA, or Sublime Text. These tools provide a rich set of features, including syntax highlighting, code completion, debugging capabilities, and extensions that enhance developer productivity.
+
+**2. Version Contral Systems:**
+The UI stack integrates with a version control system such as Git or SVN to manage codebase revisions, facilitate collaboration, and ensure the traceability of changes. Version control systems enable developers to work in parallel, track code history, and easily revert or merge changes.
+
+**3. Package Managers:**
+Our UI stack utilizes package managers like npm to manage project dependencies and streamline the installation of libraries, frameworks, and tools. Package managers simplify the process of managing and updating external dependencies, ensuring a consistent and controlled development environment.
+
+**4. Build Tools:**
+The UI stack incorporates build tools such as webpack to automate tasks like bundling, minification, transpilation, and asset optimization. These tools optimize the build process, improve performance, and facilitate the deployment of the user interface.
+
+**5. Linting and Code Formatting Tools:**
+Our UI stack employs linting tools such as ESLint or TSLint to enforce code quality, maintain consistency, and catch potential errors or coding issues. Code formatting tools like Prettier ensure consistent code styling and enhance code readability.
+
+**Browser Development Tools and Extensions:**
+The UI stack takes advantage of browser development tools and extensions, such as Chrome Developer Tools or Firefox Developer Tools. These tools enable developers to inspect, debug, profile, and test the user interface in real-time, helping identify and resolve issues efficiently.
 
 # Architechture and Design Patterns
 
