@@ -163,7 +163,7 @@ The UI stack takes advantage of browser development tools and extensions, such a
 # Architechture and Design Patterns
 The UI stack follows a well-defined architecture and utilizes design patterns that promote maintainability, reusability, and scalability. The architecture and design patterns incorporated into our UI stack are as follows:
 
-### Component-Based Architechture
+## Component-Based Architechture
 Component-based architecture is an approach to structuring and organizing the user interface that emphasizes modularity, reusability, and separation of concerns. It revolves around breaking down the user interface into smaller, self-contained building blocks called components.
 
 In a component-based architecture, each component represents a specific piece of the user interface, such as a button, form input, navigation menu, or card. Components encapsulate their own logic, styling, and rendering, making them self-contained and independent units. This encapsulation allows components to be easily reused, composed, and tested.
