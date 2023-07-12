@@ -120,15 +120,19 @@ The UI stack incorporates data fetching mechanisms like Axios to communicate wit
 The UI stack includes internationalized routing which is a built in feature that comes with Next.js
 
 ### Charts and Visualization Libraries
+The UI stack includes charts and visualizations libraries that inteprate data in an understandable way. Our chart libraries include recharts and apex.
 
 ### Mapping Libraries
+Leaflet React is a mapping library that provides bindings between ReactJs and Leaflet. 
 
 ### Icons, Fonts and Loaders
+Our UI stack includes resuable Icons from the react-icons library, Fonts imported from google fonts in our case we use Poppins and Loaders from the react-spinners library. 
 
 ### Form Libraries
+To manage for data elegantly our stack includes the React Hook Form library. This will improve developer experience as well as provide a smooth user experience as the use inputs their data. It comes packed with great features like faster mounting, subscriptions, faster and also isolates re-renders. 
 
 ### Authentication Providers
-
+The UI stack includes a much more elegant way of authenticating user from different providers, this is thanks to a provider called NextAuth soon to be Auth.js. Its fast, secure and easy to use.
 
 
 # Development Environment and Tools
