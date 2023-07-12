@@ -207,7 +207,7 @@ In addition to the component library, our UI stack also supports the development
 **3. Styling Approaches:**
 Our UI stack embraces modern styling approaches such as CSS-in-JS (CSS module imports) with a combination of tailwind css utility classes. These approaches allow for encapsulating component styles within the component itself, promoting modular and reusable styling.
 
-**4. Responsive Design:
+**4. Responsive Design:**
 Our UI stack emphasizes responsive design principles to ensure that the user interface adapts and displays optimally across different screen sizes and devices. The UI components are designed to be responsive by default, providing a consistent and enjoyable experience for users on various devices, including desktops, tablets, and mobile devices.
 
 **5. Theming and Customization:**
