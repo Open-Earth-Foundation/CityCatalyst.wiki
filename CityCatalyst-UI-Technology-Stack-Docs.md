@@ -161,6 +161,41 @@ Our UI stack employs linting tools such as ESLint or TSLint to enforce code qual
 The UI stack takes advantage of browser development tools and extensions, such as Chrome Developer Tools or Firefox Developer Tools. These tools enable developers to inspect, debug, profile, and test the user interface in real-time, helping identify and resolve issues efficiently.
 
 # Architechture and Design Patterns
+The UI stack follows a well-defined architecture and utilizes design patterns that promote maintainability, reusability, and scalability. The architecture and design patterns incorporated into our UI stack are as follows:
+
+### Component-Based Architechture
+Component-based architecture is an approach to structuring and organizing the user interface that emphasizes modularity, reusability, and separation of concerns. It revolves around breaking down the user interface into smaller, self-contained building blocks called components.
+
+In a component-based architecture, each component represents a specific piece of the user interface, such as a button, form input, navigation menu, or card. Components encapsulate their own logic, styling, and rendering, making them self-contained and independent units. This encapsulation allows components to be easily reused, composed, and tested.
+
+Key aspects of the component-based architecture include:
+
+**1. Reusability:**
+Components are designed to be reusable, meaning they can be used in multiple parts of the user interface or even across different projects. This reusability saves development time and effort, as developers can leverage existing components instead of building everything from scratch.
+
+**2. Modulality:**
+Components are modular entities that can be developed, tested, and maintained independently. They encapsulate their own logic and state, making them easier to reason about and modify. Modularity also promotes collaboration, as different developers can work on different components without stepping on each other's toes.
+
+**3. Composition:**
+Components can be composed together to create complex user interfaces. By combining smaller, specialized components, developers can build larger and more sophisticated UI elements. This composability fosters code reuse, as existing components can be combined and customized to fulfill specific requirements.
+
+**4. Seperation of Conerns:**
+Components separate concerns by encapsulating both the UI rendering and the associated behavior or logic. This separation allows developers to focus on specific aspects of the user interface without getting overwhelmed by the entire application. It also facilitates collaboration between developers and designers, as components can be designed and styled independently.
+
+**5. Hierarchical Structure:**
+Components can be organized in a hierarchical structure, forming a component tree. This hierarchy reflects the relationships and dependencies between components, with parent components containing and managing the state of their child components. This structure enables a clear and intuitive representation of the user interface's layout and interactions.
+
+## Model-View-ViewMdel (MVVM) Architecture
+This architecture places a greater emphasis on data bindings and a more explicit separation of the view and the model:
+* **Model:** 
+The model represents the data and business login, similar to the MVC pattern.
+
+* **View:**
+The view represents the user interface and is responsible for presenting the data to the user. In the MVVM pattern, the view is passive and does not directly interact with the model. Instead, it binds to a view model.
+
+* **View Model:**
+The view model acts as an abstraction of the view and exposes the data and commands that the view requires. It contains the state of the view, as well as the logic to manipulate and transform the data from the model. The view model interacts with the model to retrieve or update data and notifies the view of any changes through data bindings.
+
 
 # UI Components and Styling
 
