@@ -1,5 +1,5 @@
 # General
-* No UUIDs in URL, but domain identifiers (e.g. UN locode)
+* If possible no UUIDs in URL, but domain identifiers (e.g. UN locode)
 * Enforce uniqueness on URL fields in DB
 * Use API versioning but start with v0 during the initial development phase (while gathering all requirements)
 * API will start to use SemVer with v1 (after PoC)
