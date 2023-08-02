@@ -249,13 +249,31 @@ An empty JSON object.
 
 ## GET /api/v0/user/me
 
-Get the information about a user. Must be authenticated.
+Get the information about the authenticated user. Must be authenticated.
 
-## GET /api/v0/user/{id}
+### Output
+
+A JSON object with these properties:
+
+* `id`: internal ID of the user. This can't change.
+* `email`: email address of the user
 
 ## PATCH /api/v0/user/me
 
-Update information about a user.
+Update information about a user. Note that email address changes will require verification.
+
+### Input
+
+A JSON object with one or more of these properties:
+
+* `email`: new email address
+
+### Output
+
+A JSON object with the full representation of the updated user.
+
+* `id`: internal ID of the user. This can't change.
+* `email`: email address of the user
 
 ## GET /api/v0/user/me/settings
 
