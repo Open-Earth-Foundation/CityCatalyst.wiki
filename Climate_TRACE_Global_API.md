@@ -21,7 +21,7 @@ This document covers the Climate TRACE v0 API.
 
 **GET /api/climatetrace/v0/city/:locode/:year/:subcategory/:subcategoryid**
 
-**inputs**
+**Inputs**
 
 :locode is the city UNLOCODE (example: US-NYC)
 
