@@ -17,24 +17,33 @@ This document covers the Climate TRACE v0 API.
 
 ### City code 
 
-**GET /api/climatetrace/v0/city/{locode}/{year}/subsector/{subsectorid}**
+**GET /api/climatetrace/v0/city/:locode/:year/subsector/:subsector**
 
-**GET /api/climatetrace/v0/city/{locode}/{year}/subcategory/{subcategoryid}**
+**GET /api/climatetrace/v0/city/:locode/:year/:subcategory/:subcategoryid**
+
+**inputs**
+
+:locode is the city UNLOCODE (example: US-NYC)
+:year is the inventory year (example: 2022)
+:subsectorid is the GPC reference number (example: 1.4 would be for Energy industries)
+
 
 Returns ...
+
+
 
 **Output**
 
 Standard output. Results are either an HTTP 404 error when the data is not available for that city for that year and subsector or subcategory OR a HTTP 200 with body is a JSON object, with the following properties:
 
 - `asset`:
-    - `id`:
-    - `name`:
+    - `id`: ID for the asset object; good for feeding to this or other API endpoints.
+    - `name`: name of the asset object; good for showing to humans.
 - `ownership`:
-    - `name`:
-    - `data_source`:
-    - `URL`:
-    - `location`
+    - `name`: 
+    - `data_source`: name for the data source from where Climate TRACE compiled the ownership information.
+    - `URL`: URL to retrieve the data source or learn more about it.
+    - `location`: 
 - `capacity`
     - `value`:
     - `units`:
