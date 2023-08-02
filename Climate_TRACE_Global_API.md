@@ -47,27 +47,26 @@ Returns ...
 Standard output. Results are either an HTTP 404 error when the data is not available for that city for that year and subsector or subcategory OR a HTTP 200 with body is a JSON object, with the following properties:
 
 - `asset`:
-    - `id`: ID for the asset object; good for feeding to this or other API endpoints.
-    - `name`: name of the asset object; good for showing to humans.
-- `ownership`:
-    - `name`: 
+    - `id`: internal Climate TRACE identifier for each individual source of emissions; good for feeding to this or other API endpoints.
+    - `name`: name of the entity or asset that produced the emissions; good for showing to humans.
+- `ownership`: entity producing emissions.
+    - `name`: name that would be on the deed of the property, lowest level shell company that is the holding company.
     - `data_source`: name for the data source with the ownership information.
     - `URL`: URL to retrieve the data source or learn more about it.
-    - `location`: 
-- `capacity`
-    - `value`:
+    - `location`: Location of the asset in well-known text representation (WKT).
+- `capacity`: capacity of the entity producing emissions.
+    - `value`: value of the capacity
+    - `units`: corresponds to the units of the capacity value
+    - `factor`: corresponds to the ratio of the actual asset output (activity) by the asset capacity.
+- `activity`: 
+    - `value`: 
     - `units`:
-    - `factor`:
-- `activity`
-    - `value`:
-    - `units`:
-    - `source`:
-    - `gpc_quality`:
+    - `gpc_quality`: GPC quality classification for activity data; 'Low', 'Medium' or 'High'.
 - `emissions_factor`:
     - `value`:
     - `units`:
     - `source`
-    - `gpc_quality`
+    - `gpc_quality`: GPC quality classification for activity data; 'Low', 'Medium' or 'High'.
 - `Emissions:`
     - `co2_mass`
     - `co2_co2eq`
