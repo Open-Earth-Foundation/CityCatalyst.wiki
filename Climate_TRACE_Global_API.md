@@ -17,9 +17,7 @@ This document covers the Climate TRACE v0 API.
 
 ### City code 
 
-**GET /api/climatetrace/v0/city/:locode/:year/subsector/:subsector**
-
-**GET /api/climatetrace/v0/city/:locode/:year/:subcategory/:subcategoryid**
+**GET /api/climatetrace/v0/city/:locode/year/:year/subsector/:subsector**
 
 **Inputs**
 
@@ -28,6 +26,16 @@ This document covers the Climate TRACE v0 API.
 :year is the inventory year (example: 2022)
 
 :subsectorid is the GPC reference number (example: 1.4 would be for Energy industries)
+
+**GET /api/climatetrace/v0/city/:locode/year/:year/subcategory/:subcategoryid**
+
+**Inputs**
+
+:locode is the city UNLOCODE (example: US-NYC)
+
+:year is the inventory year (example: 2022)
+
+:subcategoryid 
 
 
 Returns ...
