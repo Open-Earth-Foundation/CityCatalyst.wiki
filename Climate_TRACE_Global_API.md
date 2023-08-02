@@ -51,7 +51,7 @@ Standard output. Results are either an HTTP 404 error when the data is not avail
     - `name`: name of the asset object; good for showing to humans.
 - `ownership`:
     - `name`: 
-    - `data_source`: name for the data source from where Climate TRACE compiled the ownership information.
+    - `data_source`: name for the data source with the ownership information.
     - `URL`: URL to retrieve the data source or learn more about it.
     - `location`: 
 - `capacity`
