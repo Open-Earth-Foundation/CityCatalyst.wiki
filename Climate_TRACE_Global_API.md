@@ -7,13 +7,29 @@ This document covers the Climate TRACE v0 API.
 
 ## Status codes
 
+HTTP status codes are used to represent the results of the API call for common value like 400, 404, 500, 304, etc.
+
 ## Default result structure
 
-# Glosary
+Data in the Climate TRACE API is represented as JSON.
+
+All API endpoints return a JSON object with the following top-level information:
+
+- success: a Boolean value. False if there was an error. Typically, tru if HTTP status code is 2xx or 3xx.
+- message: a string; when success is false, will give an explanation of the error.
+- data: if success is true, this is the data.
+
+# Glossary
+
+- GPC: Global Protocol for Community-Scale Greenhouse Gas Emission Inventories; robust framework for accounting and reporting city-wide greenhouse gas emissions.
 
 # Endpoints
 
+***
+
 ## City Emissions endpoints
+
+***
 
 ## City code 
 
@@ -54,8 +70,8 @@ Standard output. Results are either an HTTP 404 error when the data is not avail
     - `data_source`: name for the data source with the ownership information.
     - `URL`: URL to retrieve the data source or learn more about it.
     - `location`: Location of the asset in well-known text representation (WKT).
-- `capacity`: capacity of the entity producing emissions.
-    - `value`: value of capacity,
+- `capacity`: 
+    - `value`: capacity value of the entity producing emissions.
     - `units`: corresponds to the units of the capacity value.
     - `factor`: corresponds to the ratio of the actual asset output (activity) by the asset capacity.
 - `activity`: 
@@ -87,5 +103,5 @@ Returns ...
 
 **Output**
 
-Standard output. Results are either an HTTP 404 error when the data is not available for that city for that year and subsector or subcategory OR a HTTP 200 with body is a JSON object that  includes geoJSON shape, with the following properties:
+Standard output. Results are either an HTTP 404 error when the data is not available for that city for that year and subsector or subcategory OR a HTTP 200 with body is a JSON object that includes geoJSON shape, with the following properties:
 
