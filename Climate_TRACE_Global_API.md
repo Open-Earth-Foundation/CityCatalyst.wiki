@@ -15,7 +15,13 @@ This document covers the Climate TRACE v0 API.
 
 ## City Emissions endpoints
 
-### City code GET /api/climatetrace/v0/city/{locode}/{year}/subsector/{subsectorid}
+### City code 
+
+**GET /api/climatetrace/v0/city/{locode}/{year}/subsector/{subsectorid}**
+
+**GET /api/climatetrace/v0/city/{locode}/{year}/subcategory/{subcategoryid}**
+
+Returns ...
 
 **Output**
 
@@ -55,6 +61,11 @@ Standard output. Results are either an HTTP 404 error when the data is not avail
 
 ### City polygon 
 
+**POST /api/climatetrace/v0/polygon/{year}/subsector/{subsectorid}**
+
+Returns ...
+
 **Output**
 
+Standard output. Results are either an HTTP 404 error when the data is not available for that city for that year and subsector or subcategory OR a HTTP 200 with body is a JSON object that  includes geoJSON shape, with the following properties:
 
