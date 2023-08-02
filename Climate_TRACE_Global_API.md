@@ -15,9 +15,9 @@ This document covers the Climate TRACE v0 API.
 
 ## City Emissions endpoints
 
-### City code 
+## City code 
 
-**GET /api/climatetrace/v0/city/:locode/year/:year/subsector/:subsector**
+### GET /api/climatetrace/v0/city/:locode/year/:year/subsector/:subsector
 
 **Inputs**
 
@@ -27,7 +27,7 @@ This document covers the Climate TRACE v0 API.
 
 `:subsectorid` is the GPC reference number (example: 1.4 would be for Energy industries)
 
-**GET /api/climatetrace/v0/city/:locode/year/:year/subcategory/:subcategoryid**
+### GET /api/climatetrace/v0/city/:locode/year/:year/subcategory/:subcategoryid
 
 **Inputs**
 
@@ -78,9 +78,10 @@ Standard output. Results are either an HTTP 404 error when the data is not avail
     - `co2eq_100y`
     - `co2eq_20y`
 
-### City polygon 
+## City polygon 
 
-**POST /api/climatetrace/v0/polygon/{year}/subsector/{subsectorid}**
+### POST /api/climatetrace/v0/polygon/{year}/subsector/{subsectorid}
+
 
 Returns ...
 
