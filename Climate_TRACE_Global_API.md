@@ -97,7 +97,7 @@ Standard output. Results are either an HTTP 404 error when the data is not avail
 
 **Inputs**
 
-`:polygon` is the city UNLOCODE (example: US-NYC)
+`:polygon` is the city boundary representation (example: )
 
 `:year` is the inventory year (example: 2022)
 
@@ -107,7 +107,7 @@ Standard output. Results are either an HTTP 404 error when the data is not avail
 
 **Inputs**
 
-`:polygon` is the city UNLOCODE (example: US-NYC)
+`:polygon` is the city boundary representation (example: )
 
 `:year` is the inventory year (example: 2022)
 
@@ -119,3 +119,4 @@ Returns for a city, year and specific subsector or subcategory information relev
 
 Standard output. Results are either an HTTP 404 error when the data is not available for that city for that year and subsector or subcategory OR a HTTP 200 with body is a JSON object that includes geoJSON shape, with the following properties:
 
+Results are same as above
