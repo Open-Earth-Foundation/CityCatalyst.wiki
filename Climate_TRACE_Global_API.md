@@ -55,27 +55,28 @@ Standard output. Results are either an HTTP 404 error when the data is not avail
     - `URL`: URL to retrieve the data source or learn more about it.
     - `location`: Location of the asset in well-known text representation (WKT).
 - `capacity`: capacity of the entity producing emissions.
-    - `value`: value of the capacity
-    - `units`: corresponds to the units of the capacity value
+    - `value`: value of capacity,
+    - `units`: corresponds to the units of the capacity value.
     - `factor`: corresponds to the ratio of the actual asset output (activity) by the asset capacity.
 - `activity`: 
-    - `value`: 
-    - `units`:
+    - `value`: activity value of the entity producing the emissions.
+    - `units`: corresponds to the units of the activity value.
     - `gpc_quality`: GPC quality classification for activity data; 'Low', 'Medium' or 'High'.
-- `emissions_factor`:
-    - `value`:
-    - `units`:
-    - `source`
+- `emissions_factor`: 
+    - `value`: emissions factor value of the emission factor.
+    - `units`: corresponds to the units of the emission factor. Climate TRACE used [SI base units](https://www.nist.gov/pml/owm/metric-si/si-units) and standard abbreviations when is possible.
+    - `source`: (????)
     - `gpc_quality`: GPC quality classification for activity data; 'Low', 'Medium' or 'High'.
 - `Emissions:`
-    - `co2_mass`
-    - `co2_co2eq`
-    - `ch4_mass`
-    - `ch4_co2eq`
-    - `no2_mass`
-    - `no2_co2eq`
-    - `co2eq_100y`
-    - `co2eq_20y`
+    - `co2_mass`: CO2 mass reported in metric tonnes.
+    - `co2_co2eq`: CO2 emissions in CO2-equivalents frame using IPCC Sixth Assessment Report (AR6) Global Warming Potentials.
+    - `ch4_mass`: CH4 mass reported in metric tonnes.
+    - `ch4_co2eq`: CH4 emissions in CO2-equivalents frame using IPCC Sixth Assessment Report (AR6) Global Warming Potentials.
+    - `no2_mass`: NO2 mass reported in metric tonnes.
+    - `no2_co2eq`: NO2 emissions in CO2-equivalents frame using IPCC Sixth Assessment Report (AR6) Global Warming Potentials.
+    - `co2eq_100y`: total emissions of the correspond activity in CO2-equivalents frame using IPCC Sixth Assessment Report (AR6) Global Warming Potentials.
+    - `co2eq_20y`: total emissions of the correspond activity emissions in CO2-equivalents frame using IPCC Sixth Assessment Report (AR6) Global Warming Potentials.
+
 
 ## City polygon 
 
