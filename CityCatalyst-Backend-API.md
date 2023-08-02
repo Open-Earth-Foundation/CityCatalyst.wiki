@@ -4,6 +4,8 @@
 * Use API versioning but start with v0 during the initial development phase (while gathering all requirements)
 * API will start to use SemVer with v1 (after PoC)
   * so removing routes or removing/ changing parameters or fields in return values requires incrementing the API version
+* Errors are reported with HTTP codes 4xx or 5xx. The details of the error will be returned as a JSON object with the property `type`, which is a mnemonic string like `input_error` or `account_already_exists`. The UI is responsible for translating these messages for the user's language.
+* Authentication uses OAuth 2.0 with JWT tokens.
 
 # City
 ## POST /api/v0/city
@@ -139,3 +141,129 @@ Updates the given subcategory
 ## DELETE /api/v0/subcategory/:subcategory
 Deletes the given subcategory
 `:subcategory` is specified as an UUID
+
+# User
+
+Basic tools for managing user accounts.
+
+## POST /api/v0/login
+
+For logging a user into the service. Unauthenticated.
+
+### Input
+
+A JSON object with the following properties:
+
+* `email`: the email address for the user account
+* `password`: the password for the user account
+
+### Output
+
+A JSON object with the following properties:
+
+* `token`: A JWT token to use for any further API requests
+
+### Errors
+
+Some important error codes:
+
+* `incorrect_credentials`: these credentials don't work
+
+## POST /api/v0/register
+
+For registering a user for the service. We require email confirmation, so this endpoint doesn't return a token; see `verify` below.  Unauthenticated.
+
+### Input
+
+A JSON object with the following properties. Note that there's not a `confirmation` duplicate password property; that should be handled in the UI.
+
+* `email`: the email address for the user account
+* `password`: the password for the user account
+
+### Output
+
+An empty JSON object.
+
+* `token`: A JWT token to use for any further API requests
+
+### Errors
+
+Some important error codes:
+
+* `account_exists`: there's already an account with this email address
+* `insufficient_password`: the password doesn't meet criteria for passwords (TBD)
+
+## POST /api/v0/verify
+
+For verifying the results of a password confirmation email. Unauthenticated.
+
+### Input
+
+* `code`: the verification code for the user account
+
+### Output
+
+A JSON object with the following properties:
+
+* `token`: A JWT token to use for any further API requests
+
+### Errors
+
+Some important error codes:
+
+* `invalid_code`: the code is expired or never existed
+
+## POST /api/v0/forgot
+
+Re-send verification for a forgotten password. The UI need to use the `verify` endpoint to verify the code, and then when logged in, reset the password with the password endpoint (below).
+
+### Input
+
+JSON object with these properties:
+
+* `email`: email address for password reset
+
+### Output
+
+Empty JSON object
+
+### Errors
+
+None in particular.
+
+## POST /api/v0/password
+
+Authenticated. Change the password for a user.
+
+### Input
+
+* `new_password`: the new password to use
+
+### Output
+
+An empty JSON object.
+
+### Errors
+
+* `insufficient_password`: the password doesn't meet criteria for passwords (TBD)
+
+## GET /api/v0/user/me
+
+Get the information about a user. Must be authenticated.
+
+## GET /api/v0/user/{id}
+
+## PATCH /api/v0/user/me
+
+Update information about a user.
+
+## GET /api/v0/user/me/settings
+
+Get the user's current settings
+
+## PATCH /api/v0/user/me/settings
+
+## GET /api/v0/user/me/settings/{name}
+
+## PUT /api/v0/user/me/settings/{name}
+
