@@ -24,7 +24,9 @@ This document covers the Climate TRACE v0 API.
 **inputs**
 
 :locode is the city UNLOCODE (example: US-NYC)
+
 :year is the inventory year (example: 2022)
+
 :subsectorid is the GPC reference number (example: 1.4 would be for Energy industries)
 
 
