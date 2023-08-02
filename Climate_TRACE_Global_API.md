@@ -53,10 +53,7 @@ All API endpoints return a JSON object with the following top-level information:
 
 `:subcategoryid` is the GPC reference number (example: 1.4.1 would be for Emissions from energy used in power plant auxiliary operations within the city boundary in the Energy industries subsector)
 
-
-Returns ...
-
-
+Returns for a city, year and specific subsector or subcategory information relevant to the GHG emissions inventory for the city in the format required by the GPC protocol.
 
 **Output**
 
@@ -96,10 +93,27 @@ Standard output. Results are either an HTTP 404 error when the data is not avail
 
 ## City polygon 
 
-### POST /api/climatetrace/v0/polygon/{year}/subsector/{subsectorid}
+### POST /api/climatetrace/v0/polygon//year/:year/subsector/:subsectorid
 
+**Inputs**
 
-Returns ...
+`:polygon` is the city UNLOCODE (example: US-NYC)
+
+`:year` is the inventory year (example: 2022)
+
+`:subsectorid` is the GPC reference number (example: 1.4 would be for Energy industries)
+
+### POST /api/climatetrace/v0/polygon//year/:year/subcategory/:subcategoryid
+
+**Inputs**
+
+`:polygon` is the city UNLOCODE (example: US-NYC)
+
+`:year` is the inventory year (example: 2022)
+
+`:subcategoryid` is the GPC reference number (example: 1.4.1 would be for Emissions from energy used in power plant auxiliary operations within the city boundary in the Energy industries subsector)
+
+Returns for a city, year and specific subsector or subcategory information relevant to the GHG emissions inventory for the city in the format required by the GPC protocol.
 
 **Output**
 
