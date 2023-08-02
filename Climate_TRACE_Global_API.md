@@ -35,7 +35,7 @@ This document covers the Climate TRACE v0 API.
 
 `:year` is the inventory year (example: 2022)
 
-`:subcategoryid`
+`:subcategoryid` is the GPC reference number (example: 1.4.1 would be for Emissions from energy used in power plant auxiliary operations within the city boundary in the Energy industries subsector)
 
 
 Returns ...
