@@ -68,6 +68,7 @@ Standard output. Results are either an HTTP 404 error when the data is not avail
     - `no2_co2eq`: NO2 emissions in CO2-equivalents frame using IPCC Sixth Assessment Report (AR6) Global Warming Potentials.
     - `co2eq_100y`: total emissions of the correspond activity in CO2-equivalents frame using IPCC Sixth Assessment Report (AR6) Global Warming Potentials.
     - `co2eq_20y`: total emissions of the correspond activity emissions in CO2-equivalents frame using IPCC Sixth Assessment Report (AR6) Global Warming Potentials.
+    - `gpc_quality`: GPC quality classification for activity data; 'Low', 'Medium' or 'High'.
 
 ## Asset's emissions - City code 
 
