@@ -1,4 +1,4 @@
-# Climate TRACE API
+# Climate TRACE
 This document covers the Climate TRACE v0 API.
 
 # Overview
