@@ -68,10 +68,6 @@ Standard output. Results are either an HTTP 404 error when the data is not avail
     - `no2_co2eq`: NO2 emissions in CO2-equivalents frame using IPCC Sixth Assessment Report (AR6) Global Warming Potentials.
     - `co2eq_100y`: total emissions of the correspond activity in CO2-equivalents frame using IPCC Sixth Assessment Report (AR6) Global Warming Potentials.
     - `co2eq_20y`: total emissions of the correspond activity emissions in CO2-equivalents frame using IPCC Sixth Assessment Report (AR6) Global Warming Potentials.
-- `emissions_factor`: 
-    - `value`: emissions factor value of the emission factor.
-    - `units`: corresponds to the units of the emission factor. Climate TRACE used [SI base units](https://www.nist.gov/pml/owm/metric-si/si-units) and standard abbreviations when is possible.
-    - `gpc_quality`: GPC quality classification for activity data; 'Low', 'Medium' or 'High'.
 
 ## Asset's emissions - City code 
 
@@ -114,6 +110,10 @@ Standard output. Results are either an HTTP 404 error when the data is not avail
 - `activity`: 
     - `value`: activity value of the entity producing the emissions.
     - `units`: corresponds to the units of the activity value.
+    - `gpc_quality`: GPC quality classification for activity data; 'Low', 'Medium' or 'High'.
+- `emissions_factor`: 
+    - `value`: emissions factor value of the emission factor.
+    - `units`: corresponds to the units of the emission factor. Climate TRACE used [SI base units](https://www.nist.gov/pml/owm/metric-si/si-units) and standard abbreviations when is possible.
     - `gpc_quality`: GPC quality classification for activity data; 'Low', 'Medium' or 'High'.
 
 TBD!
