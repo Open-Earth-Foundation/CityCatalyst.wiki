@@ -41,7 +41,7 @@ All API endpoints return a JSON object with the following top-level information:
 
 `:year` is the inventory year (example: 2022)
 
-`:subsector`  is specified as an UUID
+`:subsector`  is specified as an UUID (example: Industrial Processes and Product uses)
 
 ### GET /api/climatetrace/v0/city/:locode/:year/subcategory/:subcategory
 
@@ -51,7 +51,7 @@ All API endpoints return a JSON object with the following top-level information:
 
 `:year` is the inventory year (example: 2022)
 
-`:subcategory` is specified as an UUID
+`:subcategory` is specified as an UUID (example: Cement Production)
 
 Returns the total annual emissions for a city, in a specific year for the whole subsector or subcategory to be reported in the GPC format.
 
