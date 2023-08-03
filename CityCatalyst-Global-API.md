@@ -1,11 +1,11 @@
 # Climate TRACE
 This document covers the Climate TRACE v0 API.
 
-# Overview
+## Overview
 
-## Version
+### Version
 
-## Status codes
+### Status codes
 
 HTTP status codes are used to represent the results of the API call for common value like 400, 404, 500, 304, etc.
 
@@ -19,19 +19,23 @@ All API endpoints return a JSON object with the following top-level information:
 - message: a string; when success is false, will give an explanation of the error.
 - data: if success is true, this is the data.
 
-# Glossary
+## Glossary
 
 - GPC: Global Protocol for Community-Scale Greenhouse Gas Emission Inventories; robust framework for accounting and reporting city-wide greenhouse gas emissions.
 
-# Endpoints
+## Endpoints
 
 ***
 
-## City endpoints
+### City endpoints
 
 ***
 
-## Total emissions - City code 
+***
+
+### Total emissions - City code 
+
+***
 
 ### GET /api/v0/climatetrace/city/:locode/:year/subsector/:subsector
 
@@ -70,7 +74,11 @@ Standard output. Results are either an HTTP 404 error when the data is not avail
     - `co2eq_20y`: total emissions of the correspond activity emissions in CO2-equivalents frame using IPCC Sixth Assessment Report (AR6) Global Warming Potentials.
     - `gpc_quality`: GPC quality classification for activity data; 'Low', 'Medium' or 'High'.
 
+***
+
 ## Asset's emissions - City code 
+
+***
 
 ### GET /api/v0/climatetrace/city/:locode/:year/subsector/:subsector/asset
 
@@ -118,7 +126,11 @@ Standard output. Results are either an HTTP 404 error when the data is not avail
     - `gpc_quality`: GPC quality classification for activity data; 'Low', 'Medium' or 'High'.
 
 TBD!
-## City polygon 
+***
+
+### City polygon 
+
+***
 
 ### POST /api/v0/climatetrace/polygon/:year/subsector/:subsector
 
