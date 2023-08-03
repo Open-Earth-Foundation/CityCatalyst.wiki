@@ -41,9 +41,9 @@ All API endpoints return a JSON object with the following top-level information:
 
 `:year` is the inventory year (example: 2022)
 
-`:subsectorid` is the GPC reference number (example: 1.4 would be for Energy industries)
+`:subsector`  is specified as an UUID
 
-### GET /api/climatetrace/v0/city/:locode/year/:year/subcategory/:subcategoryid
+### GET /api/climatetrace/v0/city/:locode/year/:year/subcategory/:subcategory
 
 **Inputs**
 
@@ -51,7 +51,7 @@ All API endpoints return a JSON object with the following top-level information:
 
 `:year` is the inventory year (example: 2022)
 
-`:subcategoryid` is the GPC reference number (example: 1.4.1 would be for Emissions from energy used in power plant auxiliary operations within the city boundary in the Energy industries subsector)
+`:subcategory` is specified as an UUID
 
 Returns for a city, year and specific subsector or subcategory information relevant to the GHG emissions inventory for the city in the format required by the GPC protocol.
 
@@ -93,7 +93,7 @@ Standard output. Results are either an HTTP 404 error when the data is not avail
 
 ## City polygon 
 
-### POST /api/climatetrace/v0/polygon//year/:year/subsector/:subsectorid
+### POST /api/climatetrace/v0/polygon//year/:year/subsector/:subsector
 
 **Inputs**
 
@@ -101,9 +101,9 @@ Standard output. Results are either an HTTP 404 error when the data is not avail
 
 `:year` is the inventory year (example: 2022)
 
-`:subsectorid` is the GPC reference number (example: 1.4 would be for Energy industries)
+`:subsectorid` is specified as an UUID
 
-### POST /api/climatetrace/v0/polygon//year/:year/subcategory/:subcategoryid
+### POST /api/climatetrace/v0/polygon//year/:year/subcategory/:subcategory
 
 **Inputs**
 
@@ -111,7 +111,7 @@ Standard output. Results are either an HTTP 404 error when the data is not avail
 
 `:year` is the inventory year (example: 2022)
 
-`:subcategoryid` is the GPC reference number (example: 1.4.1 would be for Emissions from energy used in power plant auxiliary operations within the city boundary in the Energy industries subsector)
+`:subcategory` is specified as an UUID
 
 Returns for a city, year and specific subsector or subcategory information relevant to the GHG emissions inventory for the city in the format required by the GPC protocol.
 
