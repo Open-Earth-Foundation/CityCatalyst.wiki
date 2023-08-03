@@ -33,7 +33,7 @@ All API endpoints return a JSON object with the following top-level information:
 
 ## Total emissions - City code 
 
-### GET /api/climatetrace/v0/city/:locode/:year/subsector/:subsector
+### GET /api/v0/climatetrace/city/:locode/:year/subsector/:subsector
 
 **Inputs**
 
@@ -43,7 +43,7 @@ All API endpoints return a JSON object with the following top-level information:
 
 `:subsector`  is specified as an UUID (example: Industrial Processes and Product uses)
 
-### GET /api/climatetrace/v0/city/:locode/:year/subcategory/:subcategory
+### GET /api/v0/climatetrace/city/:locode/:year/subcategory/:subcategory
 
 **Inputs**
 
@@ -75,7 +75,7 @@ Standard output. Results are either an HTTP 404 error when the data is not avail
 
 ## Asset's emissions - City code 
 
-### GET /api/climatetrace/v0/city/:locode/:year/subsector/:subsector/asset
+### GET /api/v0/climatetrace/city/:locode/:year/subsector/:subsector/asset
 
 **Inputs**
 
@@ -85,7 +85,7 @@ Standard output. Results are either an HTTP 404 error when the data is not avail
 
 `:subsector`  is specified as an UUID (example: Industrial Processes and Product uses)
 
-### GET /api/climatetrace/v0/city/:locode/:year/subcategory/:subcategory/asset
+### GET /api/v0/climatetrace/city/:locode/:year/subcategory/:subcategory/asset
 
 **Inputs**
 
@@ -119,7 +119,7 @@ Standard output. Results are either an HTTP 404 error when the data is not avail
 TBD!
 ## City polygon 
 
-### POST /api/climatetrace/v0/polygon/:year/subsector/:subsector
+### POST /api/v0/climatetrace/polygon/:year/subsector/:subsector
 
 **Inputs**
 
@@ -129,7 +129,7 @@ TBD!
 
 `:subsectorid` is specified as an UUID
 
-### POST /api/climatetrace/v0/polygon/:year/subcategory/:subcategory
+### POST /api/v0/climatetrace/polygon/:year/subcategory/:subcategory
 
 **Inputs**
 
