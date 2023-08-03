@@ -27,13 +27,13 @@ All API endpoints return a JSON object with the following top-level information:
 
 ***
 
-## City Emissions endpoints
+## City endpoints
 
 ***
 
-## City code 
+## Annual emissions - City code 
 
-### GET /api/climatetrace/v0/city/:locode/year/:year/subsector/:subsector
+### GET /api/climatetrace/v0/city/:locode/:year/subsector/:subsector
 
 **Inputs**
 
@@ -43,7 +43,7 @@ All API endpoints return a JSON object with the following top-level information:
 
 `:subsector`  is specified as an UUID
 
-### GET /api/climatetrace/v0/city/:locode/year/:year/subcategory/:subcategory
+### GET /api/climatetrace/v0/city/:locode/:year/subcategory/:subcategory
 
 **Inputs**
 
@@ -53,11 +53,50 @@ All API endpoints return a JSON object with the following top-level information:
 
 `:subcategory` is specified as an UUID
 
-Returns for a city, year and specific subsector or subcategory information relevant to the GHG emissions inventory for the city in the format required by the GPC protocol.
+Returns the total annual emissions for a city, year and specific subsector or subcategory to be reported in the GPC format.
 
 **Output**
 
 Standard output. Results are either an HTTP 404 error when the data is not available for that city for that year and subsector or subcategory OR a HTTP 200 with body is a JSON object, with the following properties:
+
+- `Emissions:`
+    - `co2_mass`: CO2 mass reported in metric tonnes.
+    - `co2_co2eq`: CO2 emissions in CO2-equivalents frame using IPCC Sixth Assessment Report (AR6) Global Warming Potentials.
+    - `ch4_mass`: CH4 mass reported in metric tonnes.
+    - `ch4_co2eq`: CH4 emissions in CO2-equivalents frame using IPCC Sixth Assessment Report (AR6) Global Warming Potentials.
+    - `no2_mass`: NO2 mass reported in metric tonnes.
+    - `no2_co2eq`: NO2 emissions in CO2-equivalents frame using IPCC Sixth Assessment Report (AR6) Global Warming Potentials.
+    - `co2eq_100y`: total emissions of the correspond activity in CO2-equivalents frame using IPCC Sixth Assessment Report (AR6) Global Warming Potentials.
+    - `co2eq_20y`: total emissions of the correspond activity emissions in CO2-equivalents frame using IPCC Sixth Assessment Report (AR6) Global Warming Potentials.
+- `emissions_factor`: 
+    - `value`: emissions factor value of the emission factor.
+    - `units`: corresponds to the units of the emission factor. Climate TRACE used [SI base units](https://www.nist.gov/pml/owm/metric-si/si-units) and standard abbreviations when is possible.
+    - `source`: (????)
+    - `gpc_quality`: GPC quality classification for activity data; 'Low', 'Medium' or 'High'.
+
+## Annual emissions - City code 
+
+### GET /api/climatetrace/v0/city/:locode/:year/subsector/:subsector/asset
+
+**Inputs**
+
+`:locode` is the city UNLOCODE (example: US-NYC)
+
+`:year` is the inventory year (example: 2022)
+
+`:subsector`  is specified as an UUID
+
+### GET /api/climatetrace/v0/city/:locode/:year/subcategory/:subcategory
+
+**Inputs**
+
+`:locode` is the city UNLOCODE (example: US-NYC)
+
+`:year` is the inventory year (example: 2022)
+
+`:subcategory` is specified as an UUID
+
+Returns the annual emissions by point of emission within a city, for a specific year and subsector or subcategory to be used for the city.
 
 - `asset`:
     - `id`: internal Climate TRACE identifier for each individual source of emissions; good for feeding to this or other API endpoints.
@@ -75,25 +114,11 @@ Standard output. Results are either an HTTP 404 error when the data is not avail
     - `value`: activity value of the entity producing the emissions.
     - `units`: corresponds to the units of the activity value.
     - `gpc_quality`: GPC quality classification for activity data; 'Low', 'Medium' or 'High'.
-- `emissions_factor`: 
-    - `value`: emissions factor value of the emission factor.
-    - `units`: corresponds to the units of the emission factor. Climate TRACE used [SI base units](https://www.nist.gov/pml/owm/metric-si/si-units) and standard abbreviations when is possible.
-    - `source`: (????)
-    - `gpc_quality`: GPC quality classification for activity data; 'Low', 'Medium' or 'High'.
-- `Emissions:`
-    - `co2_mass`: CO2 mass reported in metric tonnes.
-    - `co2_co2eq`: CO2 emissions in CO2-equivalents frame using IPCC Sixth Assessment Report (AR6) Global Warming Potentials.
-    - `ch4_mass`: CH4 mass reported in metric tonnes.
-    - `ch4_co2eq`: CH4 emissions in CO2-equivalents frame using IPCC Sixth Assessment Report (AR6) Global Warming Potentials.
-    - `no2_mass`: NO2 mass reported in metric tonnes.
-    - `no2_co2eq`: NO2 emissions in CO2-equivalents frame using IPCC Sixth Assessment Report (AR6) Global Warming Potentials.
-    - `co2eq_100y`: total emissions of the correspond activity in CO2-equivalents frame using IPCC Sixth Assessment Report (AR6) Global Warming Potentials.
-    - `co2eq_20y`: total emissions of the correspond activity emissions in CO2-equivalents frame using IPCC Sixth Assessment Report (AR6) Global Warming Potentials.
 
-
+TBD!
 ## City polygon 
 
-### POST /api/climatetrace/v0/polygon//year/:year/subsector/:subsector
+### POST /api/climatetrace/v0/polygon/:year/subsector/:subsector
 
 **Inputs**
 
@@ -103,7 +128,7 @@ Standard output. Results are either an HTTP 404 error when the data is not avail
 
 `:subsectorid` is specified as an UUID
 
-### POST /api/climatetrace/v0/polygon//year/:year/subcategory/:subcategory
+### POST /api/climatetrace/v0/polygon/:year/subcategory/:subcategory
 
 **Inputs**
 
