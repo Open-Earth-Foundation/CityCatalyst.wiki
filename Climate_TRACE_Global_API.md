@@ -31,7 +31,7 @@ All API endpoints return a JSON object with the following top-level information:
 
 ***
 
-## Annual emissions - City code 
+## Total emissions - City code 
 
 ### GET /api/climatetrace/v0/city/:locode/:year/subsector/:subsector
 
@@ -53,7 +53,7 @@ All API endpoints return a JSON object with the following top-level information:
 
 `:subcategory` is specified as an UUID
 
-Returns the total annual emissions for a city, year and specific subsector or subcategory to be reported in the GPC format.
+Returns the total annual emissions for a city, in a specific year for the whole subsector or subcategory to be reported in the GPC format.
 
 **Output**
 
@@ -74,7 +74,7 @@ Standard output. Results are either an HTTP 404 error when the data is not avail
     - `source`: (????)
     - `gpc_quality`: GPC quality classification for activity data; 'Low', 'Medium' or 'High'.
 
-## Annual emissions - City code 
+## Asset's emissions - City code 
 
 ### GET /api/climatetrace/v0/city/:locode/:year/subsector/:subsector/asset
 
@@ -84,9 +84,9 @@ Standard output. Results are either an HTTP 404 error when the data is not avail
 
 `:year` is the inventory year (example: 2022)
 
-`:subsector`  is specified as an UUID
+`:subsector`  is specified as an UUID (example: Industrial Processes and Product uses)
 
-### GET /api/climatetrace/v0/city/:locode/:year/subcategory/:subcategory
+### GET /api/climatetrace/v0/city/:locode/:year/subcategory/:subcategory/asset
 
 **Inputs**
 
@@ -94,9 +94,13 @@ Standard output. Results are either an HTTP 404 error when the data is not avail
 
 `:year` is the inventory year (example: 2022)
 
-`:subcategory` is specified as an UUID
+`:subcategory` is specified as an UUID (example: Cement Production)
 
-Returns the annual emissions by point of emission within a city, for a specific year and subsector or subcategory to be used for the city.
+Returns the annual emissions by point of emission within a city, for a specific year and subsector or subcategory to be used by the city.
+
+**Output**
+
+Standard output. Results are either an HTTP 404 error when the data is not available for that city for that year and subsector or subcategory OR a HTTP 200 with body is a JSON object, with the following properties:
 
 - `asset`:
     - `id`: internal Climate TRACE identifier for each individual source of emissions; good for feeding to this or other API endpoints.
