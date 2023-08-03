@@ -101,10 +101,8 @@ Returns the annual emissions by point of emission within a city, for a specific 
 
 Standard output. Results are either an HTTP 404 error when the data is not available for that city for that year and subsector or subcategory OR a HTTP 200 with body is a JSON object, with the following properties:
 
-- `asset`:
-    - `id`: internal Climate TRACE identifier for each individual source of emissions; good for feeding to this or other API endpoints.
-    - `name`: name of the entity or asset that produced the emissions; good for showing to humans.
 - `ownership`: entity producing emissions.
+    - `asset_name`: name of the entity or asset that produced the emissions; good for showing to humans.
     - `name`: name that would be on the deed of the property, lowest level shell company that is the holding company.
     - `data_source`: name for the data source with the ownership information.
     - `URL`: URL to retrieve the data source or learn more about it.
