@@ -71,7 +71,6 @@ Standard output. Results are either an HTTP 404 error when the data is not avail
 - `emissions_factor`: 
     - `value`: emissions factor value of the emission factor.
     - `units`: corresponds to the units of the emission factor. Climate TRACE used [SI base units](https://www.nist.gov/pml/owm/metric-si/si-units) and standard abbreviations when is possible.
-    - `source`: (????)
     - `gpc_quality`: GPC quality classification for activity data; 'Low', 'Medium' or 'High'.
 
 ## Asset's emissions - City code 
