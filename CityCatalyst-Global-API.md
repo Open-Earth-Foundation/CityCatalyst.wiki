@@ -7,17 +7,19 @@ The API responds with emission data in JSON format with the following top-level 
 - message: a string; when success is false, will give an explanation of the error.
 - data: if success is true, this is the data.
 
+The subsector and subcategory identifiers ONLY work for v7 of the GPC inventory. If we need other versions, we'll need to expand this API.
+
 ## City LOCODE endpoints
 
 ### GET /api/v0/climatetrace/city/:locode/:year/subsector/:subsector
 
 **Path Parameters**
 
-`:locode` is the city UNLOCODE (example: US-NYC)
+`:locode` is the city UNLOCODE (example: US_NYC) (country and code separated by underscore)
 
-`:year` is the inventory year (example: 2022)
+`:year` is the 4-digit inventory year (example: 2022)
 
-`:subsector`  is specified as an UUID
+`:subsector`  is the dotted-number identifier for the subsector, like `1.1`.
 
 **Response**
 
