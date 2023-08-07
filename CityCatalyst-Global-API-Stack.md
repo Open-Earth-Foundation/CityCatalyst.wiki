@@ -8,3 +8,4 @@
 - Kubernetes for the cronjob importer
 - Dev: https://globalapi.openearth.dev/
 - Prod: https://globalapi.openearth.org/
+- Testing: Pytest
