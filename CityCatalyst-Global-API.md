@@ -255,7 +255,7 @@ Standard output. Results are either an HTTP 404 error when the data is not avail
 
 `:year` is the inventory year (example: 2022)
 
-`:subcategory` is the dotted-number identifier for the subcategory, like `1.1`.
+`:subcategory` is the dotted-number identifier for the subcategory, like `1.1.1`.
 
 Returns for a city, year and specific subsector or subcategory information relevant to the GHG emissions inventory for the city in the format required by the GPC protocol.
 
