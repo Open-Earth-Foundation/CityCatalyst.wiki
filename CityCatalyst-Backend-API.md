@@ -14,7 +14,7 @@ Add a new city
 ```json
 {
 	"name": "Berlin",
-	"locode": "DE BER"
+	"locode": "DE_BER"
 }
 ```
 
@@ -27,7 +27,7 @@ Update city information
 ```json
 {
 	"name": "Berlin",
-	"locode": "DE BER"
+	"locode": "DE_BER"
 }
 ```
 
