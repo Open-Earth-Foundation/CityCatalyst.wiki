@@ -26,6 +26,38 @@ Add the unique constraint for (cityId, year) - or rather (cityLocode, year) - to
 ## Consequences
 It will not be possible to add multiple inventories for a given city and year. Should this be necessary in the future, the database scheme and API URLs need to be adjusted, which requires a new API version to maintain compatibility.
 
+# Use Nominatim and OpenClimate to convert lat/lon pair to UN/LOCODE
+
+## Status
+
+accepted
+
+## Context
+
+ClimateTRACE data for point sources, like manufacturing sites, has lat/lon values for the data.
+
+We need to connect this data to a city with an UN/LOCODE, which is the default identifier we use.
+
+Nominatim can connect a lat/lon to a city name and ISO 3166-2 region code, but doesn't provide LOCODE values.
+
+Wikidata can look up a name and ISO 3166-2 code, but only has about 8000 LOCODEs.
+
+The UN/LOCODE database provides lat/lons for the centres of the urban areas. However, testing with a few values found that connecting to the nearest centre didn't work for the polygon the point actually was in. It might be far from the centre of its proper polygon, especially in big urban areas.
+
+## Decision
+
+We'll use Nominatim's REST API to get the city name in English and ISO 3166-2 code.
+
+We'll use OpenClimate search to get matches for the city name in English, and then get the result that is in the ISO 3166-2 region.
+
+In the future, we'll get polygons for all locodes, and do an exact lookup of the enclosing polygon for a point.
+
+## Consequences
+
+We get poor hit rate for the (lat,lon) -> locode lookup, so many of the point sources don't have a matching city.
+
+We get reasonable correctness on the lookup; the lookup is usually correct.
+
 -------------
 
 # Template
