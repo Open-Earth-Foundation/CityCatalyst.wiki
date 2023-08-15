@@ -146,45 +146,24 @@ Deletes the given subcategory
 
 Basic tools for managing user accounts.
 
-## POST /api/v0/login
+Login and logout are provided by [NextAuth](https://next-auth.js.org/getting-started/rest-api).
 
-For logging a user into the service. Unauthenticated.
-
-### Input
-
-A JSON object with the following properties:
-
-* `email`: the email address for the user account
-* `password`: the password for the user account
-
-### Output
-
-A JSON object with the following properties:
-
-* `token`: A JWT token to use for any further API requests
-
-### Errors
-
-Some important error codes:
-
-* `incorrect_credentials`: these credentials don't work
-
-## POST /api/v0/register
+## POST /api/v0/auth/register
 
 For registering a user for the service. We require email confirmation, so this endpoint doesn't return a token; see `verify` below.  Unauthenticated.
 
 ### Input
 
-A JSON object with the following properties. Note that there's not a `confirmation` duplicate password property; that should be handled in the UI.
+A JSON object with the following properties.
+
+Note that there's not a `confirmation` duplicate password property; that should be handled in the UI.
 
 * `email`: the email address for the user account
 * `password`: the password for the user account
 
 ### Output
 
-An empty JSON object.
-
-* `token`: A JWT token to use for any further API requests
+An empty JSON object. Note that registration is not complete until the verification endpoint is hit; see below.
 
 ### Errors
 
@@ -193,13 +172,13 @@ Some important error codes:
 * `account_exists`: there's already an account with this email address
 * `insufficient_password`: the password doesn't meet criteria for passwords (TBD)
 
-## POST /api/v0/verify
+## POST /api/v0/auth/verify
 
 For verifying the results of a password confirmation email. Unauthenticated.
 
 ### Input
 
-* `code`: the verification code for the user account
+* `code`: the verification code for the user account.
 
 ### Output
 
@@ -213,7 +192,7 @@ Some important error codes:
 
 * `invalid_code`: the code is expired or never existed
 
-## POST /api/v0/forgot
+## POST /api/v0/auth/forgot
 
 Re-send verification for a forgotten password. The UI need to use the `verify` endpoint to verify the code, and then when logged in, reset the password with the password endpoint (below).
 
@@ -231,7 +210,7 @@ Empty JSON object
 
 None in particular.
 
-## POST /api/v0/password
+## POST /api/v0/auth/password
 
 Authenticated. Change the password for a user.
 
@@ -247,7 +226,7 @@ An empty JSON object.
 
 * `insufficient_password`: the password doesn't meet criteria for passwords (TBD)
 
-## GET /api/v0/user/me
+## GET /api/v0/auth/me
 
 Get the information about the authenticated user. Must be authenticated.
 
@@ -258,7 +237,7 @@ A JSON object with these properties:
 * `id`: internal ID of the user. This can't change.
 * `email`: email address of the user
 
-## PATCH /api/v0/user/me
+## PATCH /api/v0/auth/me
 
 Update information about a user. Note that email address changes will require verification.
 
@@ -281,7 +260,12 @@ Get the user's current settings
 
 ## PATCH /api/v0/user/me/settings
 
+Update the settings
+
 ## GET /api/v0/user/me/settings/{name}
+
+Get a specific setting.
 
 ## PUT /api/v0/user/me/settings/{name}
 
+Put a specific setting.
