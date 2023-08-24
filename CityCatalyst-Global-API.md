@@ -11,15 +11,13 @@ The subsector and subcategory identifiers ONLY work for v7 of the GPC inventory.
 
 ## City LOCODE endpoints
 
-### GET /api/v0/climatetrace/city/:locode/:year/:inventoryPart/:gpcReferenceNumber
+### GET /api/v0/climatetrace/city/:locode/:year/:gpcReferenceNumber
 
 **Path Parameters**
 
 `:locode` is the city UNLOCODE (example: US_NYC) (country and code separated by underscore)
 
 `:year` is the 4-digit inventory year (example: 2022)
-
-`:inventoryPart`: how deep in the hierarchy we are; either `subcategory` or `subsector`.
 
 `:gpgReferenceNumber`: dotted number representing the part of the GPC we need data for; e.g. `1.1` for residential stationary energy, `2.3.1` 
 
