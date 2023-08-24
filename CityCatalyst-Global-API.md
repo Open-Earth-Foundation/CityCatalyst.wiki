@@ -36,14 +36,6 @@ Standard output. Results are either an HTTP 404 error when the data is not avail
     - `co2eq_100y`: total emissions of the corresponding activity in CO2-equivalents frame using IPCC Sixth Assessment Report (AR6) Global Warming Potentials.
     - `co2eq_20y`: total emissions of the corresponding activity emissions in CO2-equivalents frame using IPCC Sixth Assessment Report (AR6) Global Warming Potentials.
     - `gpc_quality`: GPC quality classification for activity data; 'low', 'medium' or 'high'.
- - `activity`: 
-    - `value`: activity value of the entity producing the emissions.
-    - `units`: corresponds to the units of the activity value.
-    - `gpc_quality`: GPC quality classification for activity data; 'low', 'medium' or 'high'.
-  - `emissions_factor`: 
-    - `value`: emissions factor value of the emission factor.
-    - `units`: corresponds to the units of the emission factor. Climate TRACE used [SI base units](https://www.nist.gov/pml/owm/metric-si/si-units) and standard abbreviations when is possible.
-    - `gpc_quality`: GPC quality classification for activity data; 'low', 'medium' or 'h
 - `points`: an array of objects, with the following properties, if the sources are available. May be empty.
   - `emissions`
     - `co2_mass`: CO2 mass reported in kg.
@@ -120,8 +112,6 @@ Standard output. Results are either an HTTP 404 error when the data is not avail
 
 `:year` is the inventory year (example: 2022)
 
-`:inventoryPart`: how deep in the hierarchy we are; either `subcategory` or `subsector`.
-
 `:gpgReferenceNumber`: dotted number representing the part of the GPC we need data for; e.g. `1.1` for residential stationary energy, `2.3.1` 
 
 **Response**
@@ -139,14 +129,6 @@ Standard output. Results are either an HTTP 404 error when the data is not avail
     - `co2eq_100y`: total emissions of the corresponding activity in CO2-equivalents frame using IPCC Sixth Assessment Report (AR6) Global Warming Potentials.
     - `co2eq_20y`: total emissions of the corresponding activity emissions in CO2-equivalents frame using IPCC Sixth Assessment Report (AR6) Global Warming Potentials.
     - `gpc_quality`: GPC quality classification for activity data; 'low', 'medium' or 'high'.
- - `activity`: 
-    - `value`: activity value of the entity producing the emissions.
-    - `units`: corresponds to the units of the activity value.
-    - `gpc_quality`: GPC quality classification for activity data; 'low', 'medium' or 'high'.
-  - `emissions_factor`: 
-    - `value`: emissions factor value of the emission factor.
-    - `units`: corresponds to the units of the emission factor. Climate TRACE used [SI base units](https://www.nist.gov/pml/owm/metric-si/si-units) and standard abbreviations when is possible.
-    - `gpc_quality`: GPC quality classification for activity data; 'low', 'medium' or 'h
 - `points`: an array of objects, with the following properties, if the sources are available. May be empty.
   - `emissions`
     - `co2_mass`: CO2 mass reported in kg.
