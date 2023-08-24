@@ -52,6 +52,65 @@ To ensure uniformity of our code base the following standards should be applied.
 * Maintain a README file with project setup instructions, architecture overview, and any other necessary information.
 * Document important decisions, libraries used, and any coding guidelines that may not be obvious.
 
+## Code Formatting tools
+### Prettier
+Prettier is an opinionated code formatter with support for:
+1.  JavaScript (including experimental features)
+2. [JSX](https://facebook.github.io/jsx/)
+3. [TypeScript](https://www.typescriptlang.org/)
+4. CSS, [Less](http://lesscss.org/), and [SCSS](https://sass-lang.com/)
+5. [HTML](https://en.wikipedia.org/wiki/HTML)
+6. [JSON](https://json.org/)
+7. [GraphQL](https://graphql.org/)
+8. [Markdown](https://commonmark.org/), including [GFM](https://github.github.com/gfm/) and [MDX v1](https://mdxjs.com/)
+9. [YAML](https://yaml.org/),
+
+We are using prettier to enable developers stick to the standard of code. They are two ways to use prettier:
+### Installing its as a dev dependancy
+1. Run the install
+```
+npm install --save-dev --save-exact prettier
+```
+2. Create an empty config file in the root of you directory
+``` 
+echo {}> .prettierrc.json
+```
+3. Next, create a [.prettierignore](https://prettier.io/docs/en/ignore) file to let the Prettier CLI and editors know which files to not format. Here’s an example:
+```
+# Ignore artifacts:
+build
+coverage
+node_modules
+.next
+
+```
+4. Running prettier
+```
+npx prettier . --write
+```
+5. If you have a CI setup, run the following as part of it to make sure that everyone runs Prettier. This avoids merge conflicts and other collaboration issues!
+```
+npx prettier . --check
+```
+
+6. Setting Rules - Here's and example of how you can set rules in `.prettierrc` file:
+```
+{
+    "semi": true, // this tells the code editor to add semi-colons on save
+    "overrides": [] // if there any overrides you can set them in here 
+}
+```
+
+### Installing the prettier extension
+1. Search for prettier in vscode extensions tab
+2. Once installed goto, Settings, type on prettier in the search bar, select Text Editor select prettier as the default formatter in the dropdown,
+3. Search for formatonsave on the search bar enable it on the check mark.
+
+
+
+
+
+
 
 
 
