@@ -110,7 +110,7 @@ npx prettier . --check
 
 # Coding Standards to Python
 
-To ensure uniformity of our code base the following standards should be applied (source)[https://peps.python.org/pep-0008/].
+To ensure uniformity of our code base the following standards should be applied [source](https://peps.python.org/pep-0008/).
 
 1. **Indentation:**
 * Spaces are the preferred indentation method.
@@ -136,7 +136,7 @@ To ensure uniformity of our code base the following standards should be applied 
 * Write clear and concise comments explaining complex logic, algorithms, or code decisions.
 * Avoid unnecessary comments that simply repeat what the code is doing.
 * The first word should be capitalized, unless it is an identifier that begins with a lower case latter.
-# Use inline comments sparingly, separated by at least two spaces from the statement.
+* Use inline comments sparingly, separated by at least two spaces from the statement.
 
 5. **Naming Conventions:**
 * Names that are visible to the user as public parts of the API should follow conventions that reflect usage rather than implementation.
