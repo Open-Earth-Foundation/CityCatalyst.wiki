@@ -110,7 +110,7 @@ npx prettier . --check
 
 # Coding Standards to Python
 
-To ensure uniformity of our code base the following standards should be applied [source](https://peps.python.org/pep-0008/).
+To ensure uniformity of our code base the following standards should be applied ([source](https://peps.python.org/pep-0008/)).
 
 1. **Indentation:**
 * Spaces are the preferred indentation method.
