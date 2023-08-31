@@ -158,3 +158,27 @@ Standard output. Results are either an HTTP 404 error when the data is not avail
     - `value`: emissions factor value of the emission factor.
     - `units`: corresponds to the units of the emission factor. Climate TRACE used [SI base units](https://www.nist.gov/pml/owm/metric-si/si-units) and standard abbreviations when is possible.
     - `gpc_quality`: GPC quality classification for activity data; 'low', 'medium' or 'high'.
+
+# City Boundaries
+
+This section covers the CityBoundaries v0 API. 
+The API responds with the city polygon in GeoJSON format with the following top-level information:
+
+- success: a Boolean value. False if there was an error. Typically, true if HTTP status code is 2xx or 3xx.
+- message: a string; when success is false, will give an explanation of the error.
+- data: if success is true, this is the data.
+
+## City Boundary endpoint
+
+### GET /api/v0/cityboundary/city/:locode
+
+**Path Parameters**
+
+`:locode` is the city UNLOCODE (example: US_NYC) (country and code separated by underscore)
+
+**Response**
+
+Standard output. Results are either an HTTP 404 error when the polygon is not available for that city OR a HTTP 200 with body is a GeoJSON object, with the following properties:
+
+- `city_polygon`:
+  - `geometry`: correspond to the city boundary
