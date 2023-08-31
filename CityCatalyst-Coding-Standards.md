@@ -110,7 +110,7 @@ npx prettier . --check
 
 # Coding Standards to Python
 
-To ensure uniformity of our code base the following standards should be applied.
+To ensure uniformity of our code base the following standards should be applied (source)[https://peps.python.org/pep-0008/].
 
 1. **Indentation:**
 * Spaces are the preferred indentation method.
@@ -123,8 +123,8 @@ To ensure uniformity of our code base the following standards should be applied.
 * Surround top-level function and class definitions with two blank lines.
 * Method definitions inside a class are surrounded by a single blank line.
 * Extra blank lines may be used (sparingly) to separate groups of related functions. 
-* Single-quote string and double-quoted strings are the same. 
-** Pick one and stick to it.
+* Single-quote string and double-quoted strings are the same. Pick one and stick to it.
+* Avoid trailing whitespace anywhere.
 
 3. **Imports:**
 * Imports should usually be on separate lines.
@@ -132,24 +132,29 @@ To ensure uniformity of our code base the following standards should be applied.
 * Following order: standard library imports, related third party imports, local application/library specific imports.
 * Absolute imports are recommended.
 
-
-8. **Code Comments:**
+4. **Code Comments:**
 * Write clear and concise comments explaining complex logic, algorithms, or code decisions.
 * Avoid unnecessary comments that simply repeat what the code is doing.
+* The first word should be capitalized, unless it is an identifier that begins with a lower case latter.
+# Use inline comments sparingly, separated by at least two spaces from the statement.
 
-9. **Testing:**
-* Write unit tests and integration tests for your components and functions.
-* Use a testing library like Jest along with testing utilities like React Testing Library.
+5. **Naming Conventions:**
+* Names that are visible to the user as public parts of the API should follow conventions that reflect usage rather than implementation.
+* Follow consistent naming conventions for variables, functions and classes.
+* Use meaningful and descriptive names that convey the purpose and functionality of the code element.
+* Modules should have short, all-lowercase names.
+* Class names should use the CapWords convention.
+* Function and variable names should be lowercase, with words separated by underscores as necessary.
+* Constants are written in all capital letters with underscores separating words.
 
 10. **Linting and Formatting Tools:**
-* 
+* Black code style is a PE 8 compliant opinionated formatter.
 
 11. **Code Reviews:**
 * Conduct regular code reviews to ensure adherence to coding standards.
 * Encourage team members to provide constructive feedback during reviews.
 
 12. **Documentation:**
-* Maintain a README file with project setup instructions, architecture overview, and any other necessary information.
 * Document important decisions, libraries used, and any coding guidelines that may not be obvious.
 
 
