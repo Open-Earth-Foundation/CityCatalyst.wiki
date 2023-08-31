@@ -162,6 +162,7 @@ Standard output. Results are either an HTTP 404 error when the data is not avail
 # City Boundaries
 
 This section covers the CityBoundaries v0 API. 
+
 The API responds with the city polygon in GeoJSON format with the following top-level information:
 
 - success: a Boolean value. False if there was an error. Typically, true if HTTP status code is 2xx or 3xx.
