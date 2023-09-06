@@ -59,13 +59,13 @@ Our UI stack follows a component-based architecture, allowing developers to crea
 The UI stack incorporates robust state management solutions, such as Redux Tool Kit and React Hooks, to handle complex application states. This ensures efficient data flow and enables the development of interactive and dynamic user interfaces.
 
 **4. UI Component Libraries:**
-Our UI stack uitilizes populare UI components libraries, such as [], which provide a rich set of pre-designed UI components and styles. Leveraging these libraries accelerates development, ensures consistency in design, and enhances the overall user experience.
+Our UI stack uitilizes populare UI components libraries, such as ChackraUI, which provide a rich set of pre-designed UI components and styles. Leveraging these libraries accelerates development, ensures consistency in design, and enhances the overall user experience.
 
 **5. Data Fetching:**
 The UI stack includes mechanisms for fetching data from backend systems or APIs. It supports various data fetching techniques, such as RESTful API integration.
 
 **6. Testing and Debugging:**
-Our UI stack incorporates testing frameworks and tools, such as Jest or React Testing Library, to ensure the quality and reliability of the user interface. It allows developers to write unit tests, perform UI component testing, and conduct end-to-end testing, facilitating the identification and resolution of issues during development.
+Our UI stack incorporates testing frameworks and tools, such as Cypress, to ensure the quality and reliability of the user interface. It allows developers to write unit tests, perform UI component testing, and conduct end-to-end testing, facilitating the identification and resolution of issues during development.
 
 **7. Integration with Backend Systems:**
  The UI stack is designed to seamlessly integrate with backend systems, enabling efficient data exchange and communication. It supports API integration, authentication mechanisms, and data validation, ensuring secure and reliable interaction between the user interface and the backend.
@@ -89,7 +89,7 @@ Our UI stack incoperates robust state management solutions such as Redux Toolkit
 The UI stack employs efficient data fetching mechanisms such as Axios. It enables seamless communication with backend systems, allowing the user interface to retrieve and update data efficiency, ensuring real-time updates and enhancing overall interactivity of the application.
 
 **5. Automated Testing Frameworks:**
-Our UI stack integrates automated testing frameworks such as Jest and . It enables developerst to write unit tests, integration tests and end-to-end tests to ensure the reliabllity, correctness and robustness of the user interface.
+Our UI stack integrates automated testing frameworks such as Cypress . It enables developerst to write unit tests, integration tests and end-to-end tests to ensure the reliabllity, correctness and robustness of the user interface.
 
 **6. Code Optimization Tools:**
 Our UI stack incorporates code optimization tools such as webpack. They enable efficient bundling, code minification, tree shaking, reducing the overall size and improving the performance of the user interface.
@@ -138,7 +138,7 @@ The UI stack includes a much more elegant way of authenticating user from differ
 The UI stack includes a component library managed through storybook and published on chromatic which is a hosted platform that facilitates developer and design collaboration, as well as UI documentation.
 
 ### UI Tests
-Our stack includes UI tests (unit tests, end-to-end tests and integration tests). They aid developers during the development process and ensure the components render and behave as expected. Our library of choice is Jest
+Our stack includes UI tests (unit tests, end-to-end tests and integration tests). They aid developers during the development process and ensure the components render and behave as expected. Our library of choice is Cypress
 
 
 # Development Environment and Tools
@@ -199,7 +199,7 @@ The view model acts as an abstraction of the view and exposes the data and comma
 
 # UI Components and Styling
 
-**1. Component LIbrary:** Our UI stack incorporates a UI component library, such as ___ . These component libraries provide a collection of pre-designed and reusable UI components, including buttons, inputs, modals, and more. Utilizing a component library accelerates development, ensures consistency in design, and promotes a unified user experience throughout the application.
+**1. Component LIbrary:** Our UI stack incorporates a UI component library, such as ChakraUI . These component libraries provide a collection of pre-designed and reusable UI components, including buttons, inputs, modals, and more. Utilizing a component library accelerates development, ensures consistency in design, and promotes a unified user experience throughout the application.
 
 **2. Custom Components:**
 In addition to the component library, our UI stack also supports the development of custom UI components tailored to the specific needs of the project. Custom components are built to address unique requirements and functionalities that may not be available in the component library. These components are designed, developed, and tested to ensure seamless integration and cohesiveness with the existing UI.
@@ -266,7 +266,7 @@ Our UI stack supports unit testing using frameworks such as Jest. Unit tests ver
 Our UI stack enables integration testing to verify the interaction between different components and ensure they work together seamlessly. Integration tests simulate user interactions, API calls, or complex workflows to validate the behavior of the entire user interface. These tests validate data flow, component integration, and external system interactions.
 
 **3. UI Component Testing: 
-Our UI stack facilitates UI component testing using tools like Jest and React Testing. These testing tools allow developers to simulate user interactions, assert UI changes, and validate the behavior of UI components in isolation. Component tests ensure that individual components render correctly, respond to user input, and handle different scenarios.
+Our UI stack facilitates UI component testing using Cypress. These testing tools allow developers to simulate user interactions, assert UI changes, and validate the behavior of UI components in isolation. Component tests ensure that individual components render correctly, respond to user input, and handle different scenarios.
 
 **4. End-to-End (E2E) Testing:**
  Our UI stack supports end-to-end testing to verify the overall functionality and user experience of the application. E2E tests simulate user interactions across multiple components, screens, or workflows. Tools like Cypress.
