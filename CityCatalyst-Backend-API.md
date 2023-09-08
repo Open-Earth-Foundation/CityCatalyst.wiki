@@ -45,6 +45,14 @@ Create a new inventory entry
 Returns the inventory for the specified city and year
 Example route: `/api/v0/city/DE_BER/inventory/2023`
 
+## GET /api/v0/city/:city/inventory/:year.xls
+Returns the inventory for the specified city and year in CIRIS XLS format, with Content-Disposition = download
+Example route: `/api/v0/city/DE_BER/inventory/2023`
+
+## GET /api/v0/city/:city/inventory/:year.csv
+Returns the inventory for the specified city and year in csv format
+Example route: `/api/v0/city/DE_BER/inventory/2023`
+
 ## PATCH /api/v0/city/:city/inventory/:year
 Update the inventory for the specified city and year
 
