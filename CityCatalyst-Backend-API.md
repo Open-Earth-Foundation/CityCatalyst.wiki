@@ -180,20 +180,6 @@ Some important error codes:
 * `account_exists`: there's already an account with this email address
 * `insufficient_password`: the password doesn't meet criteria for passwords (TBD)
 
-## POST /api/v0/auth/verify
-
-For verifying the results of a password confirmation email. Unauthenticated.
-
-### Input
-
-* `code`: the verification code for the user account.
-
-### Output
-
-A JSON object with the following properties:
-
-* `token`: A JWT token to use for any further API requests
-
 ### Errors
 
 Some important error codes:
@@ -202,7 +188,9 @@ Some important error codes:
 
 ## POST /api/v0/auth/forgot
 
-Re-send verification for a forgotten password. The UI need to use the `verify` endpoint to verify the code, and then when logged in, reset the password with the password endpoint (below).
+Re-send verification email for a forgotten password.  
+The email contains a link with a JWT token (passed as a GET query parameter `?token=`).  
+The UI needs to use the `password` endpoint to reset the password to verify the token (below).
 
 ### Input
 
@@ -220,11 +208,12 @@ None in particular.
 
 ## POST /api/v0/auth/password
 
-Authenticated. Change the password for a user.
+Unauthenticated. Change the password for a user using a reset token (obtained from link in reset email).
 
 ### Input
 
-* `new_password`: the new password to use
+* `newPassword`: the new password to use
+* `resetToken`: the JWT token from the URL in the email (passed as a GET query parameter `?token=`)
 
 ### Output
 
