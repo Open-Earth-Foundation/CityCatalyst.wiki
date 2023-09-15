@@ -46,12 +46,12 @@ Returns the inventory for the specified city and year
 Example route: `/api/v0/city/DE_BER/inventory/2023`
 
 ## GET /api/v0/city/:city/inventory/:year.xls
-Returns the inventory for the specified city and year in CIRIS XLS format, with Content-Disposition = download
-Example route: `/api/v0/city/DE_BER/inventory/2023`
+Returns the inventory for the specified city and year in CIRIS XLS format, with Content-Disposition = download  
+Example route: `/api/v0/city/DE_BER/inventory/2023.xls`
 
 ## GET /api/v0/city/:city/inventory/:year.csv
 Returns the inventory for the specified city and year in csv format
-Example route: `/api/v0/city/DE_BER/inventory/2023`
+Example route: `/api/v0/city/DE_BER/inventory/2023.csv`
 
 ## PATCH /api/v0/city/:city/inventory/:year
 Update the inventory for the specified city and year
@@ -59,8 +59,23 @@ Update the inventory for the specified city and year
 ## DELETE /api/v0/city/:city/inventory/:year
 Delete the inventory for the specified city and year
 
-# Sector
+## GET /api/v0/city/:city/inventory/:year/progress
+Returns the completion progress of the inventory for the specified city and year  
+Response:  
+```json
+{
+	"totalProgress": {"total": 9, "thirdParty": 2, "uploaded": 1},
+	"sectorProgress": [{
+		"sector": {"sectorName": "Sector 1", ...},
+		"total": 3,
+		"thirdParty": 1,
+		"uploaded": 1,
+		"subSectors": [{"subsectorName": "Subsector 1", "completed": true, ...}, ...]
+	}, ...]
+}
+```
 
+# Sector
 ## POST /api/v0/sector
 Create a sector in the inventory for the specified city and year
 
