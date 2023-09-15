@@ -58,6 +58,24 @@ We get poor hit rate for the (lat,lon) -> locode lookup, so many of the point so
 
 We get reasonable correctness on the lookup; the lookup is usually correct.
 
+# Associate DataSource with SubSectorValue and SubCategoryValue
+
+## Status
+
+Accepted
+
+## Context
+
+We need a way to differentiate which data source was used to calculate the values for a specific SubSectorValue or SubCategoryValue (both for the UI and for the generated report).
+
+## Decision
+
+We will add DataSource as a foreign key to SubSectorValue and SubCategoryValue. If the user manually entered the data or uploaded it, this will also be denoted by an association to a DataSource (which can include more information about where the data came from). Third party and user data sources can be distinguished by the `retrieval_method` field in DataSource.
+
+## Consequences
+
+This allows us to show the progress of third party and user uploaded data on the dashboard and to generate accurate sources for the report.
+
 -------------
 
 # Template
