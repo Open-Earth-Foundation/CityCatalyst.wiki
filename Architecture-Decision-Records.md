@@ -70,7 +70,7 @@ We need a way to differentiate which data source was used to calculate the value
 
 ## Decision
 
-We will add DataSource as a foreign key to SubSectorValue and SubCategoryValue. If the user manually entered the data or uploaded it, this will also be denoted by an association to a DataSource (which can include more information about where the data came from). Third party and user data sources can be distinguished by the `retrieval_method` field in DataSource.
+We will add a foreign key for DataSource to SubSectorValue and SubCategoryValue. If the user manually entered the data or uploaded it, this will also be denoted by an association to a DataSource (which can include more information about where the data came from). Third party and user data sources can be distinguished by the `retrieval_method` field in DataSource.
 
 ## Consequences
 
