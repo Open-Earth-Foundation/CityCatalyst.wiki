@@ -1,4 +1,5 @@
 # General
+* All endpoints return their response data in the `data` key of the JSON object if the query was successful. Otherwise there will be an `error` key.
 * If possible no UUIDs in URL, but domain identifiers (e.g. UN locode)
 * Enforce uniqueness on URL fields in DB
 * Use API versioning but start with v0 during the initial development phase (while gathering all requirements)
@@ -20,6 +21,9 @@ Add a new city
 
 ## GET /api/v0/city/:city
 Returns the known info about the city and the list of inventories (for different years)
+
+## GET /api/v0/city/:city/boundary
+Returns the city boundary polygon as a GeoJSON shape
 
 ## PATCH /api/v0/city/:city
 Update city information
