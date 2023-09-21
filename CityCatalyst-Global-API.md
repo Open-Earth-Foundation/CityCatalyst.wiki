@@ -183,3 +183,43 @@ Standard output. Results are either an HTTP 404 error when the polygon is not av
 
 - `city_polygon`:
   - `geometry`: correspond to the city boundary
+
+# Crosswalk Labs
+
+This document covers the Crosswalk Labs v0 API. 
+The API responds with emission data in JSON format with the following top-level information:
+
+- success: a Boolean value. False if there was an error. Typically, true if HTTP status code is 2xx or 3xx.
+- message: a string; when success is false, will give an explanation of the error.
+- data: if success is true, this is the data.
+
+The gpcReferenceNumber identifiers ONLY work for v7 of the GPC inventory. If we need other versions, we'll need to expand this API.
+
+## City LOCODE endpoints
+
+### GET /api/v0/crosswalk/city/:locode/:year/:gpcReferenceNumber
+
+**Path Parameters**
+
+`:locode` is the city UNLOCODE (example: US_NYC) (country and code separated by underscore)
+
+`:year` is the 4-digit inventory year (example: 2022)
+
+`:gpgReferenceNumber`: dotted number representing the part of the GPC we need data for; e.g. `1.1` for residential stationary energy, `2.3.1` 
+
+**Response**
+
+Standard output. Results are either an HTTP 404 error when the data is not available for that city for that year and subsector or subcategory OR a HTTP 200 with body is a JSON object, with the following properties:
+
+- `totals`:
+  - `emissions`:
+    - `co_mass`: CO mass reported in kg.
+    - `co2_co2eq`: CO2 emissions reported in kg.
+    - `gpc_quality`: GPC quality classification for activity data; 'low', 'medium' or 'high'.
+- `cell_grid_emission`: an array of objects, with the following properties, if the sources are available. May be empty.
+  - `emissions`:
+    - `gas`: original gas included from Crosswalk Labs
+    - `grid_emissions`: gas quantity by grid 
+    - `grid_emissions_units`: Megagrams by squared kilometer by year
+    - `gpc_quality`: GPC quality classification for activity data; 'low', 'medium' or 'high'.
+***
