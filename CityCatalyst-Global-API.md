@@ -221,5 +221,7 @@ Standard output. Results are either an HTTP 404 error when the data is not avail
     - `gas`: original gas included from Crosswalk Labs
     - `grid_emissions`: gas quantity by grid 
     - `grid_emissions_units`: Megagrams by squared kilometer by year
+    - `x_projection`: x value in Lambert Conformal Conic (LCC) projection
+    - `y_projection`: y value in Lambert Conformal Conic (LCC) projection
     - `gpc_quality`: GPC quality classification for activity data; 'low', 'medium' or 'high'.
 ***
