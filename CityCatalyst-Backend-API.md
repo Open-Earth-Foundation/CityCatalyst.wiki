@@ -297,5 +297,5 @@ Return type: `DataSource[]`
 
 ## POST /api/v0/datasource/:inventoryId
 Apply a list of data sources (represented by their UUIDs) to the given inventory (UUID).  
-Input: `UUID[]` for the data sources that should be applied  
+Body: `UUID[]` representing the data sources that should be applied  
 Return type: `{ successful: UUID[], failed: UUID[] }`
