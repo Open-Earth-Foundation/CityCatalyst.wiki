@@ -285,3 +285,17 @@ Get a specific setting.
 ## PUT /api/v0/user/me/settings/{name}
 
 Put a specific setting.
+
+# DataSource
+## GET /api/v0/datasource/:inventoryId/:sectorId
+Returns a list of the data sources that apply for the given inventory and sector (both specified by UUID).  
+Return type: `DataSource[]`
+
+## GET /api/v0/datasource/:inventoryId
+Returns a list of all data sources for all sectors of the given inventory (specified by UUID).  
+Return type: `DataSource[]`
+
+## POST /api/v0/datasource/:inventoryId
+Apply a list of data sources (represented by their UUIDs) to the given inventory (UUID).  
+Input: `UUID[]` for the data sources that should be applied  
+Return type: `{ successful: UUID[], failed: UUID[] }`
