@@ -213,18 +213,8 @@ Standard output. Results are either an HTTP 404 error when the data is not avail
 
 - `totals`:
   - `emissions`:
-    - `co_mass`: total annual CO mass reported in kg within the city boundary.
+    - `co2_mass`: total annual CO mass reported in kg within the city boundary.
     - `co2_co2eq`: total annual CO2 mass reported in kg within the city boundary.
     - `gpc_quality`: GPC quality classification for activity data; 'low', 'medium' or 'high'.
-- `cell_grid_emission`: an array of objects, with the following properties, if the sources are available. May be empty.
-  - `emissions`:
-    - `gas`: original gas included from Crosswalk Labs
-    - `grid_emissions`: annual gas quantity reported by grid 
-    - `grid_emissions_units`: Megagrams by squared kilometer by year
-    - `gpc_quality`: GPC quality classification for activity data; 'low', 'medium' or 'high'.
-  - `grid_information`:
-    - `grid_id`: unique id for grid cell
-    - `x_projection`: x value in Lambert Conformal Conic (LCC) projection
-    - `y_projection`: y value in Lambert Conformal Conic (LCC) projection
     
 ***
