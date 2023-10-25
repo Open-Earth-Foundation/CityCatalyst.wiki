@@ -179,17 +179,6 @@ Login and logout are provided by [NextAuth](https://next-auth.js.org/getting-sta
 
 For registering a user for the service. We require email confirmation, so this endpoint doesn't return a token; see `verify` below.  Unauthenticated.
 
-## PATCH /api/v0/user
-
-Update the information for the current user account.  
-Request body:  
-```json
-{
-  "defaultCityLocode": "DE_BER",
-  "defaultInventoryYear": 2023
-}
-```
-
 ### Input
 
 A JSON object with the following properties.
@@ -263,6 +252,30 @@ A JSON object with these properties:
 
 * `id`: internal ID of the user. This can't change.
 * `email`: email address of the user
+
+## PATCH /api/v0/user
+
+Update the information for the current user account.  
+Request body:  
+```json
+{
+  "defaultCityLocode": "DE_BER",
+  "defaultInventoryYear": 2023
+}
+```
+
+## GET /api/v0/user
+
+Get the information attached to the current user account.  
+Response:  
+```json
+{
+  "userId": "6ce14f74-8e8a-46fe-a740-f080d7fb1d79",
+  "name": "Test User",
+  "defaultCityLocode": "DE_BER",
+  "defaultInventoryYear": 2023
+}
+```
 
 ## PATCH /api/v0/auth/me
 
