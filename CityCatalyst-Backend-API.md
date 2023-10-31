@@ -80,7 +80,7 @@ Response:
 ```
 
 # Sector
-## POST /api/v0/sector
+## POST /api/v0/city/:city/inventory/:year/sector
 Create a sector in the inventory for the specified city and year
 
 Body:
@@ -92,11 +92,11 @@ Body:
 }
 ```
 
-## GET /api/v0/sector/:sector
+## GET /api/v0/city/:city/inventory/:year/sector/:sector
 Returns the given sector's data.
 `:sector` is specified as an UUID
 
-## PATCH /api/v0/sector/:sector
+## PATCH /api/v0/city/:city/inventory/:year/sector/:sector
 Update a given sector.
 `:sector` is specified as an UUID
 
@@ -108,13 +108,13 @@ Update a given sector.
 
 `city` and `year` cannot be changed after creating a sector. Delete the previous one and create a new one instead. This is because all of the related data would be moved to a different inventory.
 
-## DELETE /api/v0/sector/:sector
+## DELETE /api/v0/city/:city/inventory/:year/sector/:sector
 Deletes a given sector.
 `:sector` is specified as an UUID
 
 # SubSector
 
-## POST /api/v0/sector/:sector
+## POST /api/v0/city/:city/inventory/:year/sector/:sector/subsector
 Create a new subsector inside of a given sector
 `:sector` is specified as an UUID
 
@@ -124,10 +124,10 @@ Create a new subsector inside of a given sector
 }
 ```
 
-## GET /api/v0/subsector/:subsector
+## GET /api/v0/city/:city/inventory/:year/sector/:sector/subsector/:subsector
 `:subsector` is specified as an UUID
 
-## PATCH /api/v0/subsector/:subsector
+## PATCH /api/v0/city/:city/inventory/:year/sector/:sector/subsector/:subsector
 `:subsector` is specified as an UUID
 
 ```json
@@ -136,12 +136,12 @@ Create a new subsector inside of a given sector
 }
 ```
 
-## DELETE /api/v0/subsector/:subsector
+## DELETE /api/v0/city/:city/inventory/:year/sector/:sector/subsector/:subsector
 `:subsector` is specified as an UUID
 
 # SubCategory
 
-## POST /api/v0/city/subsector/:subsector
+## POST /api/v0/city/:city/inventory/:year/sector/:sector/subsector/:subsector/subcategory
 Create a new subcategory inside of a subsector
 `:subsector` is specified as an UUID
 
@@ -151,11 +151,11 @@ Create a new subcategory inside of a subsector
 }
 ```
 
-## GET /api/v0/subcategory/:subcategory
+## GET /api/v0/city/:city/inventory/:year/sector/:sector/subsector/:subsector/subcategory/:subcategory
 Returns the specified subcategory
 `:subcategory` is specified as an UUID
 
-## PATCH /api/v0/subcategory/:subcategory
+## PATCH /api/v0/city/:city/inventory/:year/sector/:sector/subsector/:subsector/subcategory/:subcategory
 Updates the given subcategory
 `:subcategory` is specified as an UUID
 
@@ -165,7 +165,7 @@ Updates the given subcategory
 }
 ```
 
-## DELETE /api/v0/subcategory/:subcategory
+## DELETE /api/v0/city/:city/inventory/:year/sector/:sector/subsector/:subsector/subcategory/:subcategory
 Deletes the given subcategory
 `:subcategory` is specified as an UUID
 
