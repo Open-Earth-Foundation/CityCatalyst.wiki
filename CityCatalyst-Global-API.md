@@ -217,4 +217,64 @@ Standard output. Results are either an HTTP 404 error when the data is not avail
     - `co2_co2eq`: total annual CO2 mass reported in kg within the city boundary.
     - `gpc_quality`: GPC quality classification for activity data; 'low', 'medium' or 'high'.
     
+### GET /api/v0/crosswalk/city/:locode/:year/:gpcReferenceNumber
+
+**Path Parameters**
+
+`:locode` is the city UNLOCODE (example: US_NYC) (country and code separated by underscore)
+
+`:year` is the 4-digit inventory year (example: 2022)
+
+`:gpgReferenceNumber`: dotted number representing the part of the GPC we need data for; e.g. `1.1` for residential stationary energy, `2.3.1` 
+
+**Response**
+
+Standard output. Results are either an HTTP 404 error when the data is not available for that city for that year and subsector or subcategory OR a HTTP 200 with body is a JSON object, with the following properties:
+
+- `totals`:
+  - `emissions`:
+    - `co2_mass`: total annual CO mass reported in kg within the city boundary.
+    - `co2_co2eq`: total annual CO2 mass reported in kg within the city boundary.
+    - `gpc_quality`: GPC quality classification for activity data; 'low', 'medium' or 'high'.
+    
+### GET /api/v0/catalogue
+
+**Response**
+
+Standard output. Results are either an HTTP 404 error when the data is not available
+
+- `datasources`: 
+    - `datasource_id`: unique UUID for the datasource
+    - `name`: name of the datasource
+    - `source_type`: ?
+    - `url`: link to raw data
+    - `description`: description of the datasource
+    - `access_type`: "globalapi" or other
+    - `geographical_location`: which regions datasource covers
+    - `start_year`: start year datasource covers 
+    - `end_year`: end year it covers
+    - `latest_accounting_year`: last accounting year
+    - `frequency_of_update`: how often datasource updated
+    - `spatial_resolution`: spatial resolution of the data 
+    - `language`: language
+    - `accessibility`: ?
+    - `data_quality`: "low "medium" or "high" (GPC quality)
+    - `notes`: 
+    - `units`: units used in the datasource 
+    - `methodology_url`: link to methodology
+    - `publisher_id`: name of the publisher
+    - `retrieval_method`: "global_api" or other
+    - `api_endpoint`: global API endpoint
+    - `gpc_reference_number`: GPC reference number
+    - `created_date`: when created
+    - `modified_date`: last modified
+    
+### GET /api/v0/catalogue/last-update
+
+**Response**
+
+Standard output. Results are either an HTTP 404 error when the data is not available
+
+- `last_update`: last update of catalogue in unix time
+
 ***
