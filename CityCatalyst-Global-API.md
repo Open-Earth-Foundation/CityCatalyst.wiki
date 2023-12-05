@@ -179,10 +179,13 @@ The API responds with the city polygon in GeoJSON format with the following top-
 
 **Response**
 
-Standard output. Results are either an HTTP 404 error when the polygon is not available for that city OR a HTTP 200 with body is a GeoJSON object, with the following properties:
+Standard output. Results are either an HTTP 404 error when the polygon is not available for that city OR a HTTP 200 with body is a JSON object, with the following properties:
 
-- `city_polygon`:
-  - `geometry`: correspond to the city boundary
+- `city_geometry`: a POLYGON corresponding to the city borders
+- `bbox_north`: northernmost latitude in the polygon
+- `bbox_south`: southernmost latitude in the polygon
+- `bbox_east`: easternmost longitude in the polygon
+- `bbox_west`: westernmost longitude in the polygon
 
 # Crosswalk Labs
 
