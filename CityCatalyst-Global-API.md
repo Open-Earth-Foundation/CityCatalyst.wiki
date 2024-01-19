@@ -15,13 +15,13 @@ The subsector identifiers ONLY work for v7 of the GPC inventory. If we need othe
 
 **Path Parameters**
 
-`:source_name` is the name of the data provider or the data source name (example: CLIMATE_trace)
+`:source_name` is the name of the data provider or the data source name (example: deie_mendoza)
 
 `:locode` is the city UNLOCODE (example: US_NYC) (country and code separated by underscore)
 
 `:year` is the 4-digit inventory year (example: 2022)
 
-`:gpgReferenceNumber`: dotted number representing the part of the GPC we need data for; e.g. `1.1` for residential stationary energy, `2.3.1` 
+`:gpgReferenceNumber`: dotted number representing the part of the GPC we need data for; e.g. `I.1.1` for residential stationary energy 
 
 **Response**
 
@@ -101,8 +101,35 @@ Standard output. Results are either an HTTP 404 error when the data is not avail
     - `units`: corresponds to the units of the emission factor. Climate TRACE used [SI base units](https://www.nist.gov/pml/owm/metric-si/si-units) and standard abbreviations when is possible.
     - `gpc_quality`: GPC quality classification for activity data; 'low', 'medium' or 'high'.
 
-***
+# Grid source endpoints
 
+## GET /api/v0/source/:source_name/city/:locode/:year/:gpcReferenceNumber
+
+**Path Parameters**
+
+`:source_name` is the name of the data provider or the data source name (example: EDGAR)
+
+`:locode` is the city UNLOCODE (example: US_NYC) (country and code separated by underscore)
+
+`:year` is the 4-digit inventory year (example: 2022)
+
+`:gpgReferenceNumber`: dotted number representing the part of the GPC we need data for; e.g. `I.1.1` for residential stationary energy 
+
+**Response**
+
+Standard output. Results are either an HTTP 404 error when the data is not available for that city for that year and subsector or subcategory OR a HTTP 200 with body is a JSON object. The output properties might change between sources with the same format. 
+
+### EDGAR
+
+**Response**
+
+- `totals`:
+  - `emissions`:
+    - `co2_mass`: CO2 mass reported in kg
+    - `ch4_mass`: CH4 mass reported in kg (if the value is available)
+    - `n2o_mass`: N2O mass reported in kg (if the value is available)
+
+***
 
 # City Boundaries
 
@@ -131,59 +158,6 @@ Standard output. Results are either an HTTP 404 error when the polygon is not av
 - `bbox_south`: southernmost latitude in the polygon
 - `bbox_east`: easternmost longitude in the polygon
 - `bbox_west`: westernmost longitude in the polygon
-
-# Crosswalk Labs
-
-This document covers the Crosswalk Labs v0 API. 
-The API responds with emission data in JSON format with the following top-level information:
-
-- success: a Boolean value. False if there was an error. Typically, true if HTTP status code is 2xx or 3xx.
-- message: a string; when success is false, will give an explanation of the error.
-- data: if success is true, this is the data.
-
-The gpcReferenceNumber identifiers ONLY work for v7 of the GPC inventory. If we need other versions, we'll need to expand this API.
-
-## City LOCODE endpoints
-
-### GET /api/v0/crosswalk/city/:locode/:year/:gpcReferenceNumber
-
-**Path Parameters**
-
-`:locode` is the city UNLOCODE (example: US_NYC) (country and code separated by underscore)
-
-`:year` is the 4-digit inventory year (example: 2022)
-
-`:gpgReferenceNumber`: dotted number representing the part of the GPC we need data for; e.g. `1.1` for residential stationary energy, `2.3.1` 
-
-**Response**
-
-Standard output. Results are either an HTTP 404 error when the data is not available for that city for that year and subsector or subcategory OR a HTTP 200 with body is a JSON object, with the following properties:
-
-- `totals`:
-  - `emissions`:
-    - `co2_mass`: total annual CO mass reported in kg within the city boundary.
-    - `co2_co2eq`: total annual CO2 mass reported in kg within the city boundary.
-    - `gpc_quality`: GPC quality classification for activity data; 'low', 'medium' or 'high'.
-    
-### GET /api/v0/crosswalk/city/:locode/:year/:gpcReferenceNumber
-
-**Path Parameters**
-
-`:locode` is the city UNLOCODE (example: US_NYC) (country and code separated by underscore)
-
-`:year` is the 4-digit inventory year (example: 2022)
-
-`:gpgReferenceNumber`: dotted number representing the part of the GPC we need data for; e.g. `1.1` for residential stationary energy, `2.3.1` 
-
-**Response**
-
-Standard output. Results are either an HTTP 404 error when the data is not available for that city for that year and subsector or subcategory OR a HTTP 200 with body is a JSON object, with the following properties:
-
-- `totals`:
-  - `emissions`:
-    - `co2_mass`: total annual CO mass reported in kg within the city boundary.
-    - `co2_co2eq`: total annual CO2 mass reported in kg within the city boundary.
-    - `gpc_quality`: GPC quality classification for activity data; 'low', 'medium' or 'high'.
     
 ### GET /api/v0/catalogue
 
