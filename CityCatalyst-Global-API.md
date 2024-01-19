@@ -137,7 +137,7 @@ The API responds with the city polygon in GeoJSON format with the following top-
 
 **Path Parameters**
 
-`:locode` is the city UNLOCODE (example: US_NYC) (country and code separated by underscore)
+`:locode` is the city UNLOCODE (example: US NYC) (country and code separated by space)
 
 **Response**
 
