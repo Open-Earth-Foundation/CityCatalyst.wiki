@@ -17,7 +17,7 @@ The subsector identifiers ONLY work for v7 of the GPC inventory. If we need othe
 
 `:source_name` is the name of the data provider or the data source name (example: deie_mendoza)
 
-`:locode` is the city UNLOCODE (example: US_NYC) (country and code separated by underscore)
+`:locode` is the city UNLOCODE (example: US NYC) (country and code separated by space)
 
 `:year` is the 4-digit inventory year (example: 2022)
 
@@ -27,16 +27,22 @@ The subsector identifiers ONLY work for v7 of the GPC inventory. If we need othe
 
 Standard output. Results are either an HTTP 404 error when the data is not available for that city for that year and subsector or subcategory OR a HTTP 200 with body is a JSON object. The output properties might change between sources with the same format. 
 
-### DEIE Mendoza, Argentina
-
-**Response**
-
 - `totals`:
   - `emissions`:
-    - `co2_mass`: CO2 mass reported in kg
-    - `ch4_mass`: CH4 mass reported in kg (if the value is available)
-    - `n2o_mass`: N2O mass reported in kg (if the value is available)
+    - `co2`: CO2 mass reported in kg
+    - `ch4`: CH4 mass reported in kg (if the value is available)
+    - `n2o`: N2O mass reported in kg (if the value is available)
 
+- `city_info`:
+  - `activity`: 
+    - `name`: the name of the activity that was used to calculate the emissions
+    - `value`: the value of the activity 
+    - `units`: the unit of the activity
+    - `temporal_granularity`: original temporal resolution of the data 
+  - `emission_factors`: 
+    - `gas_name`: the name of the gas considered 
+    - `value`: the emission factor used to convert the activity data into emissions data
+    - `unit`: the unit of the emission factor
 
 # Point source endpoints
 
@@ -46,7 +52,7 @@ Standard output. Results are either an HTTP 404 error when the data is not avail
 
 `:source_name` is the name of the data provider or the data source name (example: CLIMATE_trace)
 
-`:locode` is the city UNLOCODE (example: US_NYC) (country and code separated by underscore)
+`:locode` is the city UNLOCODE (example: US NYC) (country and code separated by space)
 
 `:year` is the 4-digit inventory year (example: 2022)
 
@@ -56,50 +62,28 @@ Standard output. Results are either an HTTP 404 error when the data is not avail
 
 Standard output. Results are either an HTTP 404 error when the data is not available for that city for that year and subsector or subcategory OR a HTTP 200 with body is a JSON object. The output properties might change between sources with the same format. 
 
-### CLIMATE trace
-
-**Response**
-
 - `totals`:
   - `emissions`:
-    - `co2_mass`: CO2 mass reported in kg.
-    - `co2_co2eq`: CO2 emissions in CO2-equivalents frame using IPCC Sixth Assessment Report (AR6) Global Warming Potentials.
-    - `ch4_mass`: CH4 mass reported in kg.
-    - `ch4_co2eq`: CH4 emissions in CO2-equivalents frame using IPCC Sixth Assessment Report (AR6) Global Warming Potentials.
-    - `n2o_mass`: N2O mass reported in kg.
-    - `n2o_co2eq`: N2O emissions in CO2-equivalents frame using IPCC Sixth Assessment Report (AR6) Global Warming Potentials.
-    - `co2eq_100y`: total emissions of the corresponding activity in CO2-equivalents frame using IPCC Sixth Assessment Report (AR6) Global Warming Potentials.
-    - `co2eq_20y`: total emissions of the corresponding activity emissions in CO2-equivalents frame using IPCC Sixth Assessment Report (AR6) Global Warming Potentials.
-    - `gpc_quality`: GPC quality classification for activity data; 'low', 'medium' or 'high'.
+    - `co2`: CO2 mass reported in kg
+    - `ch4`: CH4 mass reported in kg (if the value is available)
+    - `n2o`: N2O mass reported in kg (if the value is available)
+
 - `points`: an array of objects, with the following properties, if the sources are available. May be empty.
-  - `emissions`
-    - `co2_mass`: CO2 mass reported in kg.
-    - `co2_co2eq`: CO2 emissions in CO2-equivalents frame using IPCC Sixth Assessment Report (AR6) Global Warming Potentials.
-    - `ch4_mass`: CH4 mass reported in kg.
-    - `ch4_co2eq`: CH4 emissions in CO2-equivalents frame using IPCC Sixth Assessment Report (AR6) Global Warming Potentials.
-    - `n2o_mass`: N2O mass reported in kg.
-    - `n2o_co2eq`: N2O emissions in CO2-equivalents frame using IPCC Sixth Assessment Report (AR6) Global Warming Potentials.
-    - `co2eq_100y`: total emissions of the corresponding activity in CO2-equivalents frame using IPCC Sixth Assessment Report (AR6) Global Warming Potentials.
-    - `co2eq_20y`: total emissions of the corresponding activity emissions in CO2-equivalents frame using IPCC Sixth Assessment Report (AR6) Global Warming Potentials.
-    - `gpc_quality`: GPC quality classification for activity data; 'low', 'medium' or 'high'.
-  - `ownership`: entity producing emissions.
-    - `asset_name`: name of the entity or asset that produced the emissions; good for showing to humans.
-    - `name`: name that would be on the deed of the property, lowest level shell company that is the holding company.
-    - `data_source`: name for the data source with the ownership information.
-    - `URL`: URL to retrieve the data source or learn more about it.
-    - `location`: Location of the asset in well-known text representation (WKT).
-  - `capacity`: 
-    - `value`: capacity value of the entity producing emissions.
-    - `units`: corresponds to the units of the capacity value.
-    - `factor`: corresponds to the ratio of the actual asset output (activity) by the asset capacity.
+  - `point_info`: entity producing emissions.
+    - `point_id`: internal identification assigned to the point in the database
+    - `lat`: corresponding latitude coordinate in degrees
+    - `lon`: corresponding longitude coordinate in degrees
+  - `emissions`: 
+    - `co2_mass`: CO2 mass reported in kg
+    - `ch4_mass`: CH4 mass reported in kg
+    - `n2o_mass`: N2O mass reported in kg
   - `activity`: 
     - `value`: activity value of the entity producing the emissions.
     - `units`: corresponds to the units of the activity value.
-    - `gpc_quality`: GPC quality classification for activity data; 'low', 'medium' or 'high'.
-  - `emissions_factor`: 
+  - `emission_factor`: 
+    - `gas_name`: the name of the gas considered 
     - `value`: emissions factor value of the emission factor.
-    - `units`: corresponds to the units of the emission factor. Climate TRACE used [SI base units](https://www.nist.gov/pml/owm/metric-si/si-units) and standard abbreviations when is possible.
-    - `gpc_quality`: GPC quality classification for activity data; 'low', 'medium' or 'high'.
+    - `units`: corresponds to the units of the emission factor.
 
 # Grid source endpoints
 
@@ -109,7 +93,7 @@ Standard output. Results are either an HTTP 404 error when the data is not avail
 
 `:source_name` is the name of the data provider or the data source name (example: EDGAR)
 
-`:locode` is the city UNLOCODE (example: US_NYC) (country and code separated by underscore)
+`:locode` is the city UNLOCODE (example: US NYC) (country and code separated by space)
 
 `:year` is the 4-digit inventory year (example: 2022)
 
@@ -119,15 +103,21 @@ Standard output. Results are either an HTTP 404 error when the data is not avail
 
 Standard output. Results are either an HTTP 404 error when the data is not available for that city for that year and subsector or subcategory OR a HTTP 200 with body is a JSON object. The output properties might change between sources with the same format. 
 
-### EDGAR
-
-**Response**
-
 - `totals`:
   - `emissions`:
+    - `co2`: CO2 mass reported in kg
+    - `ch4`: CH4 mass reported in kg (if the value is available)
+    - `n2o`: N2O mass reported in kg (if the value is available)
+
+- `grid`: an array of objects, with the following properties, if the sources are available. May be empty.
+  - `grid_info`: location identified as the emissions producer.
+    - `grid_id`: internal identification assigned to the grid in the database
+    - `lat`: corresponding latitude coordinate in degrees
+    - `lon`: corresponding longitude coordinate in degrees
+  - `emissions`: 
     - `co2_mass`: CO2 mass reported in kg
-    - `ch4_mass`: CH4 mass reported in kg (if the value is available)
-    - `n2o_mass`: N2O mass reported in kg (if the value is available)
+    - `ch4_mass`: CH4 mass reported in kg
+    - `n2o_mass`: N2O mass reported in kg
 
 ***
 
