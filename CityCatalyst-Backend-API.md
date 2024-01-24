@@ -327,3 +327,25 @@ Return type: `DataSource[]`
 Apply a list of data sources (represented by their UUIDs) to the given inventory (UUID).  
 Body: `UUID[]` representing the data sources that should be applied  
 Return type: `{ successful: UUID[], failed: UUID[] }`
+
+# Emissions Factors
+
+## GET /api/v0/emissions-factors
+
+Query the list of available emissions factors (doesn't return any inventory-specific factors).
+
+### Input
+
+No input required.
+
+### Output
+
+Array of EmissionsFactor objects.  
+Example:
+```
+[
+  { "gpcReferenceNumber": "I.1.1", "emissionsPerActivity": 14.92, "gas": "CO2", "units": "g/MJ Natural Gas", "region": "US", "reference": "Data provided by Japan Natural Gas Association and The Federation of Electric Power Companies", "id": "52b1d5d9-ce74-49d8-8c7c-699b8bef6b33
+"},
+  ...
+]
+```
