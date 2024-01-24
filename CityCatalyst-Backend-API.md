@@ -342,10 +342,17 @@ No input required.
 
 Array of EmissionsFactor objects.  
 Example:
-```
+```json
 [
-  { "gpcReferenceNumber": "I.1.1", "emissionsPerActivity": 14.92, "gas": "CO2", "units": "g/MJ Natural Gas", "region": "US", "reference": "Data provided by Japan Natural Gas Association and The Federation of Electric Power Companies", "id": "52b1d5d9-ce74-49d8-8c7c-699b8bef6b33
-"},
+  {
+    "id": "52b1d5d9-ce74-49d8-8c7c-699b8bef6b33",
+    "gpcReferenceNumber": "I.1.1",
+    "emissionsPerActivity": 14.92,
+    "gas": "CO2",
+    "units": "g/MJ Natural Gas",
+    "region": "US",
+    "reference": "Data provided by Japan Natural Gas Association and The Federation of Electric Power Companies"
+  },
   ...
 ]
 ```
