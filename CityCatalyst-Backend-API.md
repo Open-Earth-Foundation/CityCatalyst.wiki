@@ -371,8 +371,8 @@ Only callable by accounts with the `admin` role.
 You can pass `"user"` as the role if you want to remove admin privileges from an account.
 
 ### Output
-Error 403 Forbidden if not an admin account.  
-Error 404 Not Found if user doesn't exist.  
-Error 400 Bad Request if user already has the requested role.
+Error 403 Forbidden if currently logged in user is not an admin.  
+Error 404 Not Found if requested user doesn't exist.  
+Error 400 Bad Request if requested user already has the requested role.
 
 Returns `{ "success": true }` when successful.
