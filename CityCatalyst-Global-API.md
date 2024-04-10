@@ -148,7 +148,21 @@ Standard output. Results are either an HTTP 404 error when the polygon is not av
 - `bbox_south`: southernmost latitude in the polygon
 - `bbox_east`: easternmost longitude in the polygon
 - `bbox_west`: westernmost longitude in the polygon
+- `area`: big integer, area of the polygon in meters squared (m^2) -- small unit to prevent using floating point
     
+
+### GET /api/v0/cityboundary/city/:locode/area
+
+**Path Parameters**
+
+`:locode` is the city UNLOCODE (example: US NYC) (country and code separated by space)
+
+**Response**
+
+Standard output. Results are either an HTTP 404 error when the polygon is not available for that city OR a HTTP 200 with body is a JSON object, with the following properties:
+
+- `area`: big integer, area of the polygon in meters squared (m^2) -- small unit to prevent using floating point
+
 ### GET /api/v0/catalogue
 
 **Response**
