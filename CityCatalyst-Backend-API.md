@@ -83,9 +83,17 @@ Response:
 }
 ```
 
-# Sector
-## POST /api/v0/city/:city/inventory/:year/sector
-Create a sector in the inventory for the specified city and year
+## POST /api/v0/inventory/:id/submit/cdp
+
+Submit the inventory to the CDP API.
+
+Response:
+
+```json
+{
+  "success": true
+}
+```
 
 Body:
 ```json
@@ -95,6 +103,9 @@ Body:
 	"year": 2023
 }
 ```
+
+# Sector
+
 
 ## GET /api/v0/city/:city/inventory/:year/sector/:sector
 Returns the given sector's data.
