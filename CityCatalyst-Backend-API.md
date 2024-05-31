@@ -184,6 +184,89 @@ Updates the given subcategory
 Deletes the given subcategory
 `:subcategory` is specified as an UUID
 
+# ActivityValue
+Records emissions activities for a specific inventory (city and year) with different GasValue entries
+
+## GET /api/v0/inventory/:inventory/activity-value?subCategoryIds=SUB_CATEGORY_ID1,SUB_CATEGORY_ID2&methodologyId=METHODOLOGY_ID
+
+List all activity values in the given inventory, sub categories and optionally filtered for only a given methodology.
+
+Params:
+- subCategoryIds: comma-separated list of UUIDv4s of the `SubCategory`s we should look in
+- methodologyId: optional UUIDv4 to filter the ActivityValues by
+
+Returns:
+```json
+{
+  data: ActivityValueWith {
+    inventoryValue, dataSource, gasValues (with emissionsFactor and it's dataSources)
+  }
+}
+```
+
+## POST /api/v0/inventory/:inventory/activity-value
+
+Create a new activity value entry
+
+Request body:
+```json
+{
+  activityData?: object;
+  inventoryValueId?: string;
+  datasourceId?: string;
+  metadata?: object;
+  created?: Date;
+  lastUpdated?: Date;
+
+  // other entities from the form that need to be created
+  gasValues: GasValue[],
+  dataSource: DataSource,
+  emissionsFactor: EmissionsFactor
+}
+```
+
+Response:
+`{ success: bool, data: ActivityValue }`
+
+## PATCH /api/v0/inventory/:inventory/activity-value/:activity-value
+
+Create a new activity value entry
+
+Required path params:
+- inventory: inventoryId
+- activity-value: activityValueId
+
+Request body:
+```json
+{
+  id: string;
+  activityData?: object;
+  inventoryValueId?: string;
+  datasourceId?: string;
+  metadata?: object;
+  created?: Date;
+  lastUpdated?: Date;
+
+  // other entities from the form that need to be updated or created
+  gasValues: GasValue[],
+  dataSource: DataSource,
+  emissionsFactor: EmissionsFactor
+}
+```
+
+Response:
+`{ success: bool }`
+
+## DELETE /api/v0/inventory/:inventory/activity-value/:activity-value
+Deletes a specific acitivyt value from the given inventory (destructive).
+
+Required path params:
+- inventory: inventoryId
+- activity-value: activityValueId
+
+Response:
+`{ success: bool, data: result }`
+
 # User
 
 Basic tools for managing user accounts.
