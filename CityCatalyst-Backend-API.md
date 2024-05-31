@@ -196,7 +196,7 @@ Params:
 - methodologyId: optional UUIDv4 to filter the ActivityValues by
 
 Returns:
-```json
+```ts
 {
   data: ActivityValueWith {
     inventoryValue, dataSource, gasValues (with emissionsFactor and it's dataSources)
@@ -209,7 +209,7 @@ Returns:
 Create a new activity value entry
 
 Request body:
-```json
+```ts
 {
   activityData?: object;
   inventoryValueId?: string;
@@ -237,7 +237,7 @@ Required path params:
 - activity-value: activityValueId
 
 Request body:
-```json
+```ts
 {
   id: string;
   activityData?: object;
