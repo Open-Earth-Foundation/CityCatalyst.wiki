@@ -254,11 +254,30 @@ Request body:
 }
 ```
 
-Response:
+Response:  
 `{ success: bool }`
 
+## GET /api/v0/inventory/:inventory/activity-value/:activity-value
+
+Returns all available data for a given activity value.
+
+Required path params:
+- inventory: inventoryId
+- activity-value: activityValueId
+
+Response:
+```ts
+{
+  data: ActivityValue & {
+    inventoryValue: InventoryValue,
+    dataSource: DataSource,
+    gasValues: Array<GasValue & { emissionsFactor: EmissionsFactor & {dataSources: DataSource[]}}>,
+  }
+}
+```
+
 ## DELETE /api/v0/inventory/:inventory/activity-value/:activity-value
-Deletes a specific acitivyt value from the given inventory (destructive).
+Deletes a specific activity value from the given inventory (destructive).
 
 Required path params:
 - inventory: inventoryId
