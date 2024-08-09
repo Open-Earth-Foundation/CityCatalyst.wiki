@@ -1,6 +1,6 @@
 Follow these steps when you want to change the CityCatalyst backend database structure:
 
-1. Run `npm run db:gen-migration my_migration_name` (replacing the last param with a name that reflects what the migration is doing and to which table.
+1. Run `npm run db:gen-migration my_migration_name` (replacing the last param with a name that reflects what the migration is doing and to which table).
 1. Rename the created file from .js to .cjs (because our code base is mainly TypeScript and uses ES Modules by default, but Sequelize expects CommonJS).
 1. Edit the migration code (making sure to create a transaction if you have multiple statements/ queries in it). Make sure to also add logic to the `down` function that reverses the changes made in `up` (usually in the opposite order, but not always necessary).
 1. Run `npm run db:migrate` to execute your migration and update your local database.
