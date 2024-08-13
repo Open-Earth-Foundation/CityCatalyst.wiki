@@ -1,5 +1,5 @@
 ## Migration rules
-We want to achieve zero downtime deployments, so we:
+We want to achieve [zero downtime deployments](https://github.com/elafarge/blog-articles/blob/master/01-no-downtime-migrations/zero-downtime-database-migrations.md), so we:
 - Don't rename columns, add a new one, deprecate the old one, remove it in a refactoring PR later
 - Don't drop tables, mark them as deprecated and then remove in refactoring PR
 - Don't remove columns, mark as deprecated
