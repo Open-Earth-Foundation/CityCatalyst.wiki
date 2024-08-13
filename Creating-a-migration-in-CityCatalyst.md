@@ -1,10 +1,16 @@
 ## Migration rules
 We want to achieve [zero downtime deployments](https://github.com/elafarge/blog-articles/blob/master/01-no-downtime-migrations/zero-downtime-database-migrations.md), so we:
 - Don't rename columns, add a new one, deprecate the old one, remove it in a refactoring PR later
-- Don't drop tables, mark them as deprecated and then remove in refactoring PR
-- Don't remove columns, mark as deprecated
+- Don't drop tables or remove columns, mark them as deprecated and then remove in refactoring PR
 - Try to copy over user data into new tables/ columns/ as they are created (unless it's not structurally possible)
-- Allow users to "refresh" their inventories to the newest schema, so things like data queried during onboarding can be added to inventories created before this was done 
+- Allow users to "refresh" their inventories to the newest schema, so things like data queried during onboarding can be added to inventories created before this was done
+
+Deprecation in TypeScript works e.g. like this:
+```ts
+  /** @deprecated moved to ActivityValue */
+  activityValue?: number | null; // TODO remove
+```
+Can be done for functions or classes as well. Should show up in IDE docs.
 
 ## Writing a migration
 Follow these steps when you want to change the CityCatalyst backend database structure:
