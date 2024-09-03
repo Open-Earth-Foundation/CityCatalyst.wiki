@@ -184,6 +184,22 @@ Updates the given subcategory
 Deletes the given subcategory
 `:subcategory` is specified as an UUID
 
+# Inventory Value
+Stores information about the methodology used and activity values that exist within a subsector
+## GET /api/v0/inventory/:inventory/value/subsector/[subsector]
+
+List all inventory values in a given subsector.
+
+Returns: 
+```ts
+{
+  data: InventoryValue[]
+}
+
+```
+
+
+
 # ActivityValue
 Records emissions activities for a specific inventory (city and year) with different GasValue entries
 
