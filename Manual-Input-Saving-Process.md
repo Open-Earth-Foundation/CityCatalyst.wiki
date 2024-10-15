@@ -10,4 +10,4 @@
 10. `CalculationService` selects the right formula function from formulas.ts to execute depending on the methodology selected by the user
 11. Totals for each gas are calculated and total CO2eq is determined using their GWPs (global warming potentials) from the `GasToCO2Eq` database table
 12. `InventoryValue` and `ActivityValue` are updated with the new totals.
-13. `GasValue`s are created with the total amounts for each gas and the respective emission factor references
+13. Up to 3 `GasValue` entries are created with the total amounts for each gas and the respective emission factor references
