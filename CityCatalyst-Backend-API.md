@@ -459,13 +459,22 @@ Return type: `{ successful: UUID[], failed: UUID[] }`
 
 # Emissions Factors
 
-## GET /api/v0/emissions-factors
+## POST /api/v0/emissions-factors
 
 Query the list of available emissions factors (doesn't return any inventory-specific factors).
 
 ### Input
 
-No input required.
+Request body:  
+```json
+{
+  "inventoryId"?: string,
+  "referenceNumber"?: string,
+  "regionLocode"?: string,
+  "metadata"?: Record<string, any>
+}
+```
+
 
 ### Output
 
