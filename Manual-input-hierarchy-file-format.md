@@ -21,8 +21,26 @@ Each entry is an object with these properties:
   - *inputRequired*. These are translation keys for the required input needed for this methodology. Note that these are different from the labels of the extra fields, and may be a long clause or a full sentence. These are not used for data validation; only for making a list of required inputs in the methodology chooser.
   - *disabled*. A boolean value. If it's true, the methodology will be shown but not enabled in the methodology chooser.
   - *mostUsed*. A boolean value. If it's true, the methodology will get a little "most used" tablet to indicate that it's a preferred methodology. There should (?) be only one methodology that is "most used" per subsector-scope.
-  - *activities*. An array of possible activities to save for this methodology. Most but not all methodologies have only one type of activity. Each activity is an object with the following properties:
-    - *
+  - *activities*. An array of possible activities to save for this methodology. An activity value is a measurement that is not directly greenhouse gas emissions that can be converted into emissions values using emissions factors or another formula. Most but not all methodologies have only one type of activity. Each activity is an object with the following properties:
+    - *id*. A unique identifier for the activity. Not (?) used as a translation string, but used for storing activity data.
+    - *group-by*. An extra field ID (see below) used to group the activities on the activity list page.
+    - *unique-by*. An array of extra field IDs for determining the uniqueness of an activity. No two activities can have the same values for all of these fields. Fields that aren't in this array can be duplicated.
+    - *activity-title*. The label to use for the activity value.
+    - *units*. An array of possible units for this activity value. These can be multiple measurements of the same dimension (liters and cubic meters are both ways of measuring volume) or different dimensions (liters are volume, kilojoules is energy).
+    - *default-units*. The default value to show in the units field.
+    - *extra-fields*. Every activity form has some default fields (activity value, emissions factor, data quality, ...). These are extra fields that define the sub-category of activity used for measurement. This is an array of JSON objects. Each object has the following properties:
+      - *id*. ID for the extra field. This is used for the label on the form, and is also stored with the activity value.
+      - *emissions-factor-dependency*. A boolean. If this is true, when this extra field's value changes, the emissions factor is automatically (?) changed to match it.
+      - *type*. Defines the input type. One of "text" (free-form text), "number" (a floating point number), or "percentage-breakdown" (show a list of options with possible percentages). If not set, the input field will be a dropdown box using the values from `options`.
+      - *required*.
+      - *options*.
+      - *multiselect*.
+      - *exclusive*.
+      - *units*.
+      - *min*.
+      - *max*.
+      - *total-required*.
+      - *subtypes*. 
   - *suggestedActivities*.
 - *directMeasure*. A single JSON object with the following properties.
   - *id*.
