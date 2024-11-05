@@ -47,9 +47,10 @@ Each entry is an object with these properties:
     - *prefills*. An array of key-value pairs to show by default when this suggested activity is chosen. Each item is a JSON object with the following properties:
       - *key*. The ID of the extra field to pre-fill. It should exist for the activity! This feature probably (?) only works for default input type extra fields; no "number" or "text" input types please!
       - *value*. The ID of the option to choose. This only works for the default (dropdown) extra field type.
-- *directMeasure*. A single JSON object with the following properties.
-  - *id*.
-  - *activityTypeField*.
-  - *group-by*.
-  - *extra-fields*.
+- *directMeasure*. Every subsector-scope should have one `directMeasure` option. The forms used here are different than for activity values; namely, the emissions values are entered directly (thus the name). This field consists of a single JSON object with the following properties.
+  - *id*. The translation key to use for the direct measure option in the methodology chooser. Usually something like "Direct measure". The description translation key is this ID plus "-description".
+  - *inputRequired*. An array of translation keys for describing what input values are required
+  - *activityTypeField*. Some reports organize results a single extra field, usually something like "fuel type". This property defines the ID of the extra field to use for those reports.
+  - *group-by*. In the activity list page, the activities (even direct measure) are grouped by an extra field. This property defines which extra field it is. A single string, the ID.
+  - *extra-fields*. An array of extra fields JSON objects to use in the direct measure form. Can be any (?) of the values used above for *extra-fields* for the activity forms.
   
