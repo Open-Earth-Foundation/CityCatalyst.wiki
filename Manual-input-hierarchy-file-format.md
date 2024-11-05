@@ -32,15 +32,16 @@ Each entry is an object with these properties:
       - *id*. ID for the extra field. This is used for the label on the form, and is also stored with the activity value.
       - *emissions-factor-dependency*. A boolean. If this is true, when this extra field's value changes, the emissions factor is automatically (?) changed to match it.
       - *type*. Defines the input type. One of "text" (free-form text), "number" (a floating point number), or "percentage-breakdown" (show a list of options with possible percentages). If not set, the input field will be a dropdown box using the values from `options`.
-      - *required*.
-      - *options*.
-      - *multiselect*.
-      - *exclusive*.
-      - *units*.
-      - *min*.
-      - *max*.
-      - *total-required*.
-      - *subtypes*. 
+      - *required*. A boolean. If false, this value will not be required to save the activity. Default true (?).
+      - *options*. A list of translation strings/unique IDs for the available options in the drop down selection (only for default input type).
+      - *multiselect*. A boolean. If true, with the default input type, multiple values can be selected.
+      - *exclusive*. An ID, one of the values in the `options` array. If an activity is made using this ID for the extra field value, it counts as unique for all other values. For example, if the vehicle type is "all", then once this activity is saved, no other vehicle type can be used (assuming no other uniqueness values). The extra field ID should be in the "unique-by" array.
+      - *units*. For the "number" input type, this is an array of ID strings that can be units for the extra field.
+      - *default-units". for the "number" input type, this is the default choice for the units.
+      - *min*. For the "number" input type, a minimum value.
+      - *max*. For the "number" input type, a maximum value.
+      - *total-required*. For the "percentage-breakdown" input type, the value that all the percentages should add up to. Default value 100, and hard to imagine what other value this could be.
+      - *subtypes*. For the "percentage-breakdown" input type, the IDs of possible sub-types to use. 
   - *suggestedActivities*.
 - *directMeasure*. A single JSON object with the following properties.
   - *id*.
