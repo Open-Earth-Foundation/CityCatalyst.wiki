@@ -42,7 +42,11 @@ Each entry is an object with these properties:
       - *max*. For the "number" input type, a maximum value.
       - *total-required*. For the "percentage-breakdown" input type, the value that all the percentages should add up to. Default value 100, and hard to imagine what other value this could be.
       - *subtypes*. For the "percentage-breakdown" input type, the IDs of possible sub-types to use. 
-  - *suggestedActivities*.
+  - *suggestedActivities*. When the activity creation screen is shown for the first time, there are a few "suggested activities" with pre-filled values listed on the page. This array defines those pre-fills. Each array element is a JSON object with the following properties:
+    - *id*. The ID of the activity to use. Most methodologies only have one activity type, but if there are multiple ones, this identifies which one. Note that multiple objects in the `suggestedActivities` array can have the same `id` value; it's not an identify for the prefill group, but an identifier for the activity form to use.
+    - *prefills*. An array of key-value pairs to show by default when this suggested activity is chosen. Each item is a JSON object with the following properties:
+      - *key*. The ID of the extra field to pre-fill. It should exist for the activity! This feature probably (?) only works for default input type extra fields; no "number" or "text" input types please!
+      - *value*. The ID of the option to choose. This only works for the default (dropdown) extra field type.
 - *directMeasure*. A single JSON object with the following properties.
   - *id*.
   - *activityTypeField*.
