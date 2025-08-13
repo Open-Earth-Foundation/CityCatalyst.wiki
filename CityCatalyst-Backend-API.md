@@ -8,6 +8,10 @@
 * Errors are reported with HTTP codes 4xx or 5xx. The details of the error will be returned as a JSON object with the property `type`, which is a mnemonic string like `input_error` or `account_already_exists`. The UI is responsible for translating these messages for the user's language.
 * Authentication uses OAuth 2.0 with JWT tokens.
 
+# Swagger
+
+Swagger docs for [dev](https://citycatalyst.openearth.dev/docs/) and [prod](https://citycatalyst.io/docs/) servers.
+
 # City
 ## POST /api/v0/city
 Add a new city
