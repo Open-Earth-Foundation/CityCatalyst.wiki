@@ -12,6 +12,22 @@
 
 Swagger docs for [dev](https://citycatalyst.openearth.dev/docs/) and [prod](https://citycatalyst.io/docs/) servers.
 
+# OAuth 2.0
+
+You can read more about how OAuth works here: https://oauth.com/
+
+OAuth requires the following parameters to work correctly.
+
+- Client ID: Clients are configured in the OAuth 2.0 Clients Admin Panel.
+- Authorization URL: https://citycatalyst.openearth.dev/authorize/
+- Access token URL: https://citycatalyst.openearth.dev/api/v0/token/
+- PKCE: Required!
+
+Good OAuth 2.0 libraries for browser apps:
+
+- [oauth4webapi](https://github.com/panva/oauth4webapi)
+- [oidc-client-ts](https://github.com/authts/oidc-client-ts)
+
 # City
 ## POST /api/v0/city
 Add a new city
